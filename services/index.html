@@ -10,28 +10,28 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/Favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/Favicon.png" />
 
-  <title>Mechanic Kelowna — We Come to You | Protech Elite</title>
-  <meta name="description" content="Mechanic comes to you in Kelowna. Real diagnosis before anything gets touched. No guessing, no hidden work, no surprise invoice. Same day. Call or text now." />
+  <title>Kelowna Diagnostics, Electrical &amp; Inspections | Mobile Service</title>
+  <meta name="description" content="Kelowna car diagnostics, electrical repair and inspections by certified mechanics. Mobile service at your home or work. Text (250) 859-5467." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kelownaprotechmobilemech.com/services/" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Mechanic Services Kelowna | Diagnostics, Inspections &amp; Repairs" />
-  <meta property="og:description" content="Certified mechanic comes to you in Kelowna, BC. Diagnostics, pre-purchase inspections, no-start diagnosis, check engine light, electrical faults, and preventive maintenance. Work guaranteed." />
+  <meta property="og:title" content="Kelowna Diagnostics, Electrical &amp; Inspections | Mobile Service" />
+  <meta property="og:description" content="Kelowna car diagnostics, electrical repair and inspections by certified mechanics. Mobile service at your home or work. Text (250) 859-5467." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kelownaprotechmobilemech.com/services/" />
-  <meta property="og:image" content="https://kelownaprotechmobilemech.com/images/diagnostic-og.jpg" />
+  <meta property="og:image" content="https://kelownaprotechmobilemech.com/images/services-og.jpg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Kelowna Protech Elite — mechanic services in Kelowna, BC" />
+  <meta property="og:image:height" content="600" />
+  <meta property="og:image:alt" content="Kelowna Protech Elite certified mechanic in company uniform, with a tablet and toolbox, beside a white pickup truck" />
   <meta property="og:site_name" content="Kelowna Protech Elite Mobile Mechanic" />
   <meta property="og:locale" content="en_CA" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Mechanic Services Kelowna | Diagnostics, Inspections &amp; Repairs" />
-  <meta name="twitter:description" content="Certified mechanic comes to you in Kelowna, BC. Diagnostics, pre-purchase inspections, no-start, check engine light, and preventive maintenance. Work guaranteed." />
-  <meta name="twitter:image" content="https://kelownaprotechmobilemech.com/images/diagnostic-og.jpg" />
+  <meta name="twitter:title" content="Kelowna Diagnostics, Electrical &amp; Inspections | Mobile Service" />
+  <meta name="twitter:description" content="Kelowna car diagnostics, electrical repair and inspections by certified mechanics. Mobile service at your home or work. Text (250) 859-5467." />
+  <meta name="twitter:image" content="https://kelownaprotechmobilemech.com/images/services-og.jpg" />
 
   <meta name="theme-color" content="#E6B43C" />
 
@@ -43,13 +43,14 @@
   <noscript><link rel="stylesheet" href="/services/services.css" /></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" /></noscript>
 
   <style>
     :root {
       --ink: #111827;
       --muted: #6b7280;
+      --muted-strong: #4b5563;
       --accent: #dc2626;
       --line: #e5e7eb;
       --premium-dark: #0f172a;
@@ -58,10 +59,21 @@
       --premium-light: #f7f8fa;
       --scan-dark: #06090f;
       --scan-green: #10b981;
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-mono: 'Space Mono', monospace;
+      /* Headlines in Inter (Jose's choice, 23 Oct 2026); Inter for everything else. */
+      --font-display: 'Inter', sans-serif;
+      --font-mono: 'Inter', sans-serif;
       --font-body: 'Inter', sans-serif;
+      /* Alturas de la pila fija (encabezado, barra de contacto movil, barra de resenas).
+         Una sola fuente de verdad: las anclas y las barras pegajosas la leen de aqui. */
+      --hdr-h: 68px;
+      --cta-bar-h: 0px;
+      --rev-bar-h: 45px; /* 44 de enlace tactil + 1 de linea */
+      --rev-bar-top: calc(var(--hdr-h) + var(--cta-bar-h));
+      --sticky-stack: calc(var(--rev-bar-top) + var(--rev-bar-h));
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
     }
+    @media (max-width: 767px) { :root { --hdr-h: 92px; --cta-bar-h: 70px; } }
+    @media (min-width: 1024px) { :root { --hdr-h: 100px; } }
     html { scroll-behavior: smooth; }
     body { font-family: var(--font-body); }
 
@@ -84,17 +96,6 @@
     }
     .breadcrumb a { color: inherit; text-decoration: none; }
 
-    /* ── FADE-IN ANIMATION ── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* ── HERO ── */
     .services-hero {
       position: relative;
@@ -102,7 +103,7 @@
       flex-direction: column;
       align-items: center;
       overflow: hidden;
-      background: #0d0d0b;
+      background: #0f172a;
       padding: 28px 20px 0;
       margin-bottom: 0;
       box-sizing: border-box;
@@ -128,7 +129,7 @@
       left: 0;
       right: 0;
       height: 120px;
-      background: linear-gradient(to bottom, transparent, #0d0d0b);
+      background: linear-gradient(to bottom, transparent, #0f172a);
       pointer-events: none;
     }
     .services-hero__hero-img {
@@ -162,8 +163,7 @@
         background-size: cover;
         background-position: 62% center;
         background-repeat: no-repeat;
-        transform: scaleX(-1);
-        transform-origin: center;
+        /* No mirror: a mirrored photo reverses the company logo on the shirt and the RAM badge. */
         filter: brightness(1.14);
       }
       .services-hero__content {
@@ -175,21 +175,20 @@
         display: none;
       }
     }
-
-    .services-hero__eyebrow {
-      display: inline-block;
-      background: transparent;
-      color: var(--premium-gold);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      padding: 5px 12px;
-      border-radius: 4px;
-      border: 1px solid rgba(245,158,11,0.35);
-      margin-bottom: 20px;
+    /* Desktop: the whole photo beside the text, never a cropped or mirrored background (Jose 2026-11-04: photos complete). */
+    @media (min-width: 768px) {
+      .services-hero { background: #0f172a; gap: 40px; }
+      .services-hero::before, .services-hero::after { content: none; display: none; }
+      .services-hero__content { flex: 1 1 0; min-width: 0; }
+      .services-hero__image-wrap { display: block; flex: 0 0 46%; max-width: 640px; margin: 0; }
+      .services-hero__image-wrap::after { display: none; }
+      .services-hero__hero-img { border-radius: 16px; }
     }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .services-hero { flex-direction: column; align-items: flex-start; }
+      .services-hero__image-wrap { flex: none; width: 100%; max-width: none; }
+    }
+
 
     .services-hero h1 {
       font-family: var(--font-display);
@@ -243,53 +242,6 @@
 
     @media (max-width: 767px) {
       /* Reduce H1 margin */
-      .services-hero__eyebrow {
-        display: block;
-        width: 100%;
-        margin: 0 auto 10px;
-        padding: 0;
-        text-align: center;
-        color: #ffd166;
-        background: transparent;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        font-family: var(--font-body);
-        font-size: 0;
-        letter-spacing: 0;
-      }
-      .services-hero__eyebrow-main {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        color: #f8f4ec;
-        font-size: 10px;
-        font-weight: 800;
-        line-height: 1.15;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-      }
-      .services-hero__eyebrow-stars {
-        color: #ffd166;
-        font-size: 14px;
-        line-height: 1;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-      }
-      .services-hero__eyebrow-quote {
-        display: block;
-        max-width: 38ch;
-        margin-top: 5px;
-        margin-left: auto;
-        margin-right: auto;
-        color: rgba(255,255,255,0.82);
-        font-size: 11px;
-        font-style: italic;
-        font-weight: 400;
-        line-height: 1.35;
-        text-transform: none;
-      }
       .services-hero h1 { margin: 0 auto 10px; font-size: clamp(28px, 8vw, 40px); text-align: center; }
       .services-hero h1::after {
         content: '';
@@ -318,19 +270,20 @@
       .services-hero__service-transform {
         display: none;
       }
-      /* service-line stays hidden — shows below image in mobile-text block */
+      /* service-line stays hidden: shows below image in mobile-text block */
       .services-hero__service-line {
         display: none;
       }
-      /* Mobile image — full-bleed, natural ratio (shows full face) */
+      /* Mobile image: full-bleed, natural ratio (shows full face) */
       .services-hero__image-wrap {
         margin-left: -20px;
         margin-right: -20px;
         width: calc(100% + 40px);
         margin-top: 16px;
       }
+      /* No dark fade over the photo: Jose wants photos complete (2026-11-04). */
       .services-hero__image-wrap::after {
-        height: 32px;
+        display: none;
       }
       .services-hero__hero-img {
         height: auto;
@@ -338,7 +291,7 @@
         object-position: initial;
       }
 
-      /* CTAs — side-by-side, compact */
+      /* CTAs: side-by-side, compact */
       .hero-cta-group {
         flex-direction: row;
         gap: 8px;
@@ -375,7 +328,7 @@
 
     /* 3-step process */
     .how-it-works {
-      background: #0a1124;
+      background: #0f172a;
       border-top: 2px solid rgba(245,158,11,0.20);
       border-bottom: 1px solid rgba(245,158,11,0.10);
       margin-bottom: 48px;
@@ -439,62 +392,17 @@
       color: #f5a010;
     }
     .how-it-works__step:nth-child(3) .how-it-works__node {
-      background: #ffd166;
-      color: #0a1124;
+      background: #f5a010;
+      color: #0f172a;
     }
     .how-it-works__step:nth-child(3) .how-it-works__title {
-      color: #ffd166;
+      color: #f5a010;
     }
 
     /* ── DESKTOP (≥768px) ── */
     @media (min-width: 768px) {
-      /* Eyebrow — fix concatenated mono text bug, restore two-line structure */
-      .services-hero__eyebrow {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-        border: none;
-        padding: 0;
-        background: transparent;
-        font-size: initial;
-        text-transform: none;
-        letter-spacing: 0;
-        border-radius: 0;
-        margin-bottom: 22px;
-      }
-      .services-hero__eyebrow-main {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #f8f4ec;
-        font-family: var(--font-mono);
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        line-height: 1;
-      }
-      .services-hero__eyebrow-stars {
-        color: #ffd166;
-        font-size: 22px;
-        letter-spacing: 0.02em;
-        line-height: 1;
-      }
-      .services-hero__eyebrow-quote {
-        display: block;
-        font-family: var(--font-body);
-        font-size: 16px;
-        font-style: italic;
-        font-weight: 400;
-        color: rgba(255,255,255,0.78);
-        text-transform: none;
-        letter-spacing: 0;
-        line-height: 1.4;
-        border-left: 2px solid rgba(245,158,11,0.45);
-        padding-left: 10px;
-      }
 
-      /* CTA group — side-by-side on desktop */
+      /* CTA group: side-by-side on desktop */
       .hero-cta-group {
         flex-direction: row;
       }
@@ -503,7 +411,7 @@
         width: auto;
       }
 
-      /* CTA hover — subtle lift */
+      /* CTA hover: subtle lift */
       .hero-atf-cta {
         transition: opacity 0.18s, transform 0.18s;
       }
@@ -512,7 +420,7 @@
         transform: translateY(-1px);
       }
 
-      /* How-it-works — full-bleed dark strip within .page container */
+      /* How-it-works: full-bleed dark strip within .page container */
       .how-it-works {
         margin-left: -40px;
         margin-right: -40px;
@@ -525,7 +433,7 @@
       }
     }
 
-    /* ── How-it-works new section — full-bleed + spacing ── */
+    /* ── How-it-works new section: full-bleed + spacing ── */
     .hiw-section {
       width: 100vw;
       position: relative;
@@ -536,7 +444,7 @@
       border-top: 2px solid rgba(245,160,16,0.45);
     }
 
-    /* ── MOBILE how-it-works — stack vertically ── */
+    /* ── MOBILE how-it-works: stack vertically ── */
     @media (max-width: 767px) {
       .how-it-works__steps {
         grid-template-columns: 1fr;
@@ -549,11 +457,7 @@
       .how-it-works__step { border-left: 3px solid transparent; padding-left: 21px; }
       .how-it-works__step:nth-child(1) { border-left-color: rgba(245,158,11,0.18); }
       .how-it-works__step:nth-child(2) { border-left-color: rgba(245,158,11,0.55); }
-      .how-it-works__step:nth-child(3) { border-left-color: #ffd166; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fade-in { opacity: 1; transform: none; transition: none; }
+      .how-it-works__step:nth-child(3) { border-left-color: #f5a010; }
     }
 
     /* ── MOBILE TEXT BLOCK (below hero image) ── */
@@ -562,12 +466,12 @@
     @media (max-width: 767px) {
       .services-hero__mobile-text {
         display: block;
-        background: #0d0d0b;
+        background: #0f172a;
         padding: 28px 20px 36px;
         border-top: 1px solid rgba(245,160,16,0.20);
       }
       .services-hero__mobile-text::before {
-        content: 'CERTIFIED · ON-SITE · KELOWNA';
+        content: 'CERTIFIED · MOBILE · KELOWNA';
         display: block;
         font-family: var(--font-mono);
         font-size: 9px;
@@ -616,9 +520,11 @@
         align-items: center;
         gap: 0;
         position: sticky;
-        top: 92px;
+        top: var(--hdr-h);
         z-index: 999;
         width: 100%;
+        height: var(--cta-bar-h);
+        box-sizing: border-box;
         padding: 10px 16px;
         background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
         border-top: 1px solid rgba(251,191,36,.35);
@@ -728,7 +634,249 @@
       }
       .mobile-cta-bar svg { flex-shrink: 0; color: #f5c451; }
     }
-  </style>
+    #auto-repair { scroll-margin-top: calc(var(--sticky-stack) + 16px); }
+
+    /* ── REVIEWS BAR (fija bajo el encabezado) ── */
+    .rev-bar {
+      position: sticky;
+      top: var(--rev-bar-top);
+      z-index: 998;
+      background: var(--premium-light);
+      border-bottom: 1px solid var(--line);
+    }
+    .rev-bar__link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 1200px;
+      min-height: calc(var(--rev-bar-h) - 1px);
+      margin: 0 auto;
+      padding: 0 20px;
+      box-sizing: border-box;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.2;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 150ms var(--ease-out);
+    }
+    .rev-bar__stars {
+      flex: none;
+      width: 90px;
+      height: 18px;
+      color: var(--premium-gold);
+    }
+    .rev-bar__score { flex: none; font-weight: 700; font-size: 15px; }
+    .rev-bar__count { flex: none; color: var(--muted-strong); white-space: nowrap; }
+    .rev-bar__quote {
+      flex: 0 1 auto;
+      min-width: 0;
+      margin: 0;
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--ink);
+    }
+    .rev-bar__quote em { font-style: italic; }
+    .rev-bar__who { color: var(--muted-strong); font-style: normal; }
+    .rev-bar__ext {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      color: var(--muted-strong);
+      transition: transform 180ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .rev-bar__link:focus-visible {
+      outline: 2px solid var(--premium-blue);
+      outline-offset: -3px;
+    }
+    @media (hover: hover) {
+      .rev-bar__link:hover { background-color: color-mix(in srgb, var(--premium-gold) 10%, transparent); }
+      .rev-bar__link:hover .rev-bar__ext { transform: translate(2px, -2px); color: var(--ink); }
+    }
+    .rev-bar__link:active { background-color: color-mix(in srgb, var(--premium-gold) 18%, transparent); }
+    .rev-bar__link:active .rev-bar__ext { transform: scale(.9); }
+
+    @media (max-width: 767px) {
+      .rev-bar__link { gap: 8px; padding: 0 16px; font-size: 13px; }
+      .rev-bar__stars { width: 80px; height: 16px; }
+      .rev-bar__score { font-size: 14px; }
+      .rev-bar__quote { padding-left: 8px; }
+      .rev-bar__ext { margin-left: auto; }
+    }
+    @media (max-width: 479px) {
+      .rev-bar__quote { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rev-bar__link, .rev-bar__ext { transition: none; }
+    }
+    .cta-section .cta-section__trust { color: #e2e8f0; }
+
+    /* ── AUTO REPAIR + NOT A DROP-OFF SHOP ── */
+    .block-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--premium-dark);
+      margin: 0 0 16px;
+      text-wrap: balance;
+    }
+    .repair-block {
+      max-width: 760px;
+      margin: 0 auto 72px;
+      padding-top: 40px;
+    }
+    .repair-block p,
+    .onsite-block p {
+      font-size: 17px;
+      line-height: 1.65;
+      color: #374151;
+      margin: 0 0 16px;
+      text-wrap: pretty;
+    }
+    .repair-block p.repair-block__lead,
+    .onsite-block p.onsite-block__lead {
+      font-size: clamp(18px, 2.2vw, 20px);
+      color: var(--ink);
+    }
+    .repair-block__subhead {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--premium-dark);
+      margin: 32px 0 8px;
+    }
+    .repair-block__case a {
+      color: var(--premium-blue);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+    .onsite-block {
+      max-width: 960px;
+      margin: 0 auto 72px;
+    }
+    .onsite-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (min-width: 720px) {
+      .onsite-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .onsite-col {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .onsite-col h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--premium-dark);
+      margin: 0 0 8px;
+    }
+    .onsite-block .onsite-col p { margin: 0; }
+    .onsite-col--limit {
+      background: var(--premium-dark);
+      border-color: var(--premium-dark);
+    }
+    .onsite-col--limit h3 { color: var(--premium-gold); }
+    .onsite-block .onsite-col--limit p { color: #e2e8f0; }
+    @media (max-width: 768px) {
+      .repair-block { padding-top: 24px; margin-bottom: 56px; }
+      .onsite-block { margin-bottom: 56px; }
+    }
+      .repair-block__list { margin: 12px 0 18px; padding-left: 1.2em; display: grid; gap: 10px; }
+    .repair-block__list li::marker { color: var(--gold, #f5a010); }
+    .repair-block__list strong { display: block; color: var(--ink, #111827); }
+    /* Two lanes, one problem: the same steps side by side (design varies from the symptom pages' table). */
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .lanes { margin-top: 20px; }
+    .lanes__head, .lanes__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lanes__label { font-weight: 700; font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0 14px 8px; }
+    .lanes__label--shop { color: #4b5563; }
+    .lanes__label--us { color: var(--premium-dark); box-shadow: inset 0 -3px 0 var(--premium-gold); }
+    .lanes__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: lane; }
+    .lanes__row { counter-increment: lane; }
+    .lanes__cell { position: relative; padding: 12px 14px 12px 40px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.4; }
+    .lanes__cell::before { content: counter(lane); position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center; }
+    .lanes__cell--shop { background: #f1f5f9; color: #4b5563; }
+    .lanes__cell--shop::before { background: #e2e8f0; color: #374151; }
+    .lanes__cell--us { background: var(--premium-dark); color: #fff; font-weight: 600; }
+    .lanes__cell--us::before { background: var(--premium-gold); color: var(--premium-dark); }
+    .lanes__row:last-child .lanes__cell--us { box-shadow: 0 0 0 2px var(--premium-gold); }
+    .cws-cmp__note { margin-top: 10px; font-size: 0.875rem; color: #6b7280; }
+    .repair-block__quote { margin: 0 0 16px; padding: 14px 18px; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; font-size: 17px; line-height: 1.55; color: var(--premium-dark); }
+    .repair-block__quote::before { content: "\2605\2605\2605\2605\2605"; display: block; margin-bottom: 4px; color: var(--premium-gold); font-size: 0.875rem; letter-spacing: 2px; }
+    .repair-block__quote span { display: block; margin-top: 6px; font-style: normal; font-size: 0.875rem; color: #6b7280; }
+    .repair-block p.repair-block__next { padding: 14px 18px; border: 1px solid var(--premium-dark); border-radius: 12px; color: var(--premium-dark); }
+    /* Service doors: photo + the customer's question + answer + proof + link (form differs from other pages). */
+    .svc-doors { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px; }
+    .svc-door { display: grid; grid-template-columns: 1fr; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; background: #fff; }
+    /* Photos always complete (Jose 2026-11-04: never cut, mobile first): natural ratio, no crop. */
+    .svc-door__img { width: 100%; height: auto; object-fit: contain; display: block; }
+    .svc-door__body { padding: 20px 20px 22px; }
+    .svc-door h3 { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--premium-dark); margin: 0 0 6px; }
+    .svc-door .svc-door__ask { margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--premium-dark); }
+    .svc-door .svc-door__ask::before { content: ""; display: inline-block; width: 18px; height: 2px; margin: 0 8px 4px 0; background: var(--premium-gold); vertical-align: middle; }
+    .svc-door p { font-size: 16px; line-height: 1.6; color: #374151; margin: 0 0 12px; }
+    .svc-door__quote { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--premium-dark); }
+    .svc-door__quote::before { content: "\2605\2605\2605\2605\2605"; display: block; color: var(--premium-gold); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 2px; }
+    .svc-door__quote span { display: block; margin-top: 4px; font-size: 0.8125rem; color: #6b7280; }
+    .svc-door__link, .svc-doors__help a { font-weight: 700; color: var(--premium-dark); text-decoration: underline; text-decoration-color: var(--premium-gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .page-updated { max-width: 960px; margin: 0 auto 24px; padding: 0 20px; font-size: 0.875rem; color: #4b5563; }
+    .svc-doors__help { margin: 22px 0 0; font-size: 16px; color: var(--premium-dark); }
+    @media (min-width: 860px) {
+      .svc-door { grid-template-columns: 260px 1fr; }
+      .svc-door__img { height: auto; align-self: start; }
+      .svc-door__body { padding: 24px 28px; }
+    }
+    /* Values: four words from the reviews, each with its proof; navy rule band (form differs from lanes and doors). */
+    .values-block { max-width: 960px; margin: 0 auto 72px; }
+    .values-block p { font-size: 17px; line-height: 1.6; color: #374151; margin: 0 0 14px; }
+    .values-block .values-block__lead { font-size: clamp(18px, 2.2vw, 20px); color: var(--premium-dark); }
+    .values-grid { display: grid; grid-template-columns: 1fr; gap: 0; margin: 8px 0 24px; border-top: 1px solid #e2e8f0; }
+    .value { padding: 18px 0; border-bottom: 1px solid #e2e8f0; }
+    .value__name { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.02em; color: var(--premium-dark); margin: 0 0 8px; }
+    .value__name::after { content: "."; color: var(--premium-gold); }
+    .values-block .value p { margin: 0 0 8px; }
+    .values-block .value .value__proof { margin: 0; font-size: 15px; color: var(--premium-dark); font-weight: 600; }
+    .value__proof span { font-weight: 400; color: #6b7280; }
+    .value__proof span::before { content: " \00B7  "; }
+    .savings-spotlight { background: var(--premium-dark); border-radius: 20px; padding: 36px 24px; margin: 0 0 56px; color: #e2e8f0; }
+    .savings-spotlight__eyebrow { color: var(--premium-gold); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px; }
+    .savings-spotlight .savings-spotlight__title { color: #fff; margin: 0 0 24px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.2; }
+    .savings-spotlight__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+    .savings-spotlight__item { border-left: 3px solid var(--premium-gold); padding: 4px 0 4px 18px; }
+    .savings-spotlight__amount { display: block; color: var(--premium-gold); font-size: 28px; line-height: 1.15; font-weight: 800; margin: 0 0 6px; }
+    .savings-spotlight__quote { margin: 0 0 8px; font-size: 17px; line-height: 1.55; color: #f1f5f9; }
+    .savings-spotlight__quote strong { color: #fff; }
+    .savings-spotlight__who { color: #cbd5e1; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+    .savings-spotlight__help { margin: 24px 0 0; }
+    .savings-spotlight__help a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--premium-gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    @media (min-width: 760px) { .savings-spotlight { padding: 44px 40px; } .savings-spotlight__list { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+    .values-rule { background: var(--premium-dark); border-radius: 16px; padding: 20px 22px; margin: 0 0 18px; }
+    .values-block .values-rule p { color: #e2e8f0; margin: 0; }
+    .values-block .values-rule .values-rule__title { color: var(--premium-gold); font-weight: 700; font-size: 19px; margin: 0 0 6px; }
+    .values-block__help a { font-weight: 700; color: var(--premium-dark); text-decoration: underline; text-decoration-color: var(--premium-gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    @media (min-width: 760px) {
+      .values-grid { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    }
+    @media (max-width: 768px) { .values-block { margin-bottom: 56px; } }
+    .repair-block__next a { display: inline-block; margin-left: 4px; font-weight: 700; color: var(--premium-dark); text-decoration: underline; text-decoration-color: var(--premium-gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    @media (max-width: 599px) {
+      .lanes__head, .lanes__row { gap: 6px; }
+      .lanes__cell { padding: 10px 10px 10px 34px; font-size: 0.875rem; }
+      .lanes__cell::before { left: 8px; top: 10px; }
+      .lanes__label { padding: 0 10px 6px; font-size: 0.75rem; }
+    }
+</style>
 
   <!-- JSON-LD Schema -->
   <script type="application/ld+json">
@@ -739,14 +887,16 @@
         "@type": "WebPage",
         "@id": "https://kelownaprotechmobilemech.com/services/#webpage",
         "url": "https://kelownaprotechmobilemech.com/services/",
-        "name": "Mechanic Services Kelowna | Diagnostics, Inspections & Repairs",
-        "description": "Stuck with a car problem in Kelowna? Certified mechanic comes to you — same-day diagnostics, pre-purchase inspections & no-start service. Work guaranteed. No tow required.",
+        "name": "Kelowna Diagnostics, Electrical & Inspections | Mobile Service",
+        "description": "Kelowna car diagnostics, electrical repair and inspections by certified mechanics. Mobile service at your home or work. Text (250) 859-5467.",
         "inLanguage": "en-CA",
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-12-03",
         "isPartOf": { "@id": "https://kelownaprotechmobilemech.com/#website" },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://kelownaprotechmobilemech.com/images/diagnostic-og.jpg"
+          "url": "https://kelownaprotechmobilemech.com/images/services-og.jpg",
+          "width": 1200,
+          "height": 600
         },
         "breadcrumb": { "@id": "https://kelownaprotechmobilemech.com/services/#breadcrumb" },
         "publisher": { "@id": "https://kelownaprotechmobilemech.com/#organization" }
@@ -762,27 +912,28 @@
       {
         "@type": "ItemList",
         "@id": "https://kelownaprotechmobilemech.com/services/#servicelist",
-        "name": "Mechanic Services — Kelowna, BC",
-        "description": "Auto repair and mechanic services in Kelowna, BC, including diagnostics, inspections, and preventive maintenance.",
-        "numberOfItems": 7,
+        "name": "Certified Mechanic Services, Kelowna, BC",
+        "description": "Auto repair and certified mechanic services in Kelowna, BC, including diagnostics, automotive electrical work, inspections, and preventive maintenance.",
+        "numberOfItems": 4,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "item": {
               "@type": "Service",
-              "name": "Mechanic Kelowna",
-              "serviceType": "Auto Repair",
-              "description": "On-site mechanic service in Kelowna, BC. Certified mechanic comes to your location. Backed by our service guarantee on parts and labour supplied by Kelowna Protech Elite Mobile Mechanic.",
+              "name": "Auto Repair at Your Home or Workplace",
+              "serviceType": "Auto repair",
+              "description": "Auto and car repair in Kelowna, BC, done by our certified mechanics at your home or work whenever it is safe and allowed to work there. Cars, SUVs and light trucks first, then diesel vehicles and fleets. Diagnosis first; every repair is explained and approved before it starts.",
               "url": "https://kelownaprotechmobilemech.com/services/",
               "provider": { "@id": "https://kelownaprotechmobilemech.com/#organization" },
               "areaServed": [
-                { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" }
+                { "@type": "AdministrativeArea", "name": "Okanagan Valley" },
+                { "@type": "City", "name": "Kelowna" },
+                { "@type": "City", "name": "West Kelowna" },
+                { "@type": "City", "name": "Lake Country" },
+                { "@type": "City", "name": "Peachland" },
+                { "@type": "City", "name": "Penticton" },
+                { "@type": "City", "name": "Vernon" }
               ]
             }
           },
@@ -791,18 +942,19 @@
             "position": 2,
             "item": {
               "@type": "Service",
-              "name": "Pre-Purchase Inspection Kelowna",
-              "serviceType": "Pre-Purchase Vehicle Inspection",
-              "description": "Pre-purchase vehicle inspection in Kelowna, BC. Performed at the seller's location before purchase. Comprehensive mechanical and electrical assessment. Detailed written assessment provided after every inspection.",
-              "url": "https://kelownaprotechmobilemech.com/services/pre-purchase/",
+              "name": "Car Diagnostic & Electrical Repair Kelowna",
+              "serviceType": "Automotive Diagnostic",
+              "description": "Car diagnostic and 12-volt electrical repair at your home or workplace in Kelowna, BC. The cause is tested before any part is replaced.",
+              "url": "https://kelownaprotechmobilemech.com/services/diagnostic/",
               "provider": { "@id": "https://kelownaprotechmobilemech.com/#organization" },
               "areaServed": [
-                { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" }
+                { "@type": "AdministrativeArea", "name": "Okanagan Valley" },
+                { "@type": "City", "name": "Kelowna" },
+                { "@type": "City", "name": "West Kelowna" },
+                { "@type": "City", "name": "Lake Country" },
+                { "@type": "City", "name": "Peachland" },
+                { "@type": "City", "name": "Penticton" },
+                { "@type": "City", "name": "Vernon" }
               ]
             }
           },
@@ -811,18 +963,19 @@
             "position": 3,
             "item": {
               "@type": "Service",
-              "name": "Car Diagnostic Kelowna",
-              "serviceType": "Automotive Diagnostic",
-              "description": "On-site car diagnostic in Kelowna, BC. Root cause analysis, not just code reading. Backed by our service guarantee on parts and labour supplied by Kelowna Protech Elite Mobile Mechanic.",
-              "url": "https://kelownaprotechmobilemech.com/services/diagnostic/",
+              "name": "Pre-Purchase Inspection Kelowna",
+              "serviceType": "Pre-Purchase Vehicle Inspection",
+              "description": "Pre-purchase vehicle inspection in Kelowna, BC. Performed at the seller's driveway or dealer lot, wherever it is safe and allowed to work, before purchase. Comprehensive mechanical and electrical assessment. Detailed written assessment provided after every inspection.",
+              "url": "https://kelownaprotechmobilemech.com/services/pre-purchase/",
               "provider": { "@id": "https://kelownaprotechmobilemech.com/#organization" },
               "areaServed": [
-                { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" }
+                { "@type": "AdministrativeArea", "name": "Okanagan Valley" },
+                { "@type": "City", "name": "Kelowna" },
+                { "@type": "City", "name": "West Kelowna" },
+                { "@type": "City", "name": "Lake Country" },
+                { "@type": "City", "name": "Peachland" },
+                { "@type": "City", "name": "Penticton" },
+                { "@type": "City", "name": "Vernon" }
               ]
             }
           },
@@ -831,78 +984,19 @@
             "position": 4,
             "item": {
               "@type": "Service",
-              "name": "No-Start Diagnostic Kelowna",
-              "serviceType": "No-Start Vehicle Diagnostic",
-              "description": "No-start vehicle diagnostic in Kelowna, BC. Certified mechanic comes to the vehicle — no tow required. Backed by our service guarantee on parts and labour supplied by Kelowna Protech Elite Mobile Mechanic.",
-              "url": "https://kelownaprotechmobilemech.com/services/diagnostic/",
-              "provider": { "@id": "https://kelownaprotechmobilemech.com/#organization" },
-              "areaServed": [
-                { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" }
-              ]
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "Service",
-              "name": "Electrical and Electronic Diagnostic Kelowna",
-              "serviceType": "Automotive Electrical Diagnostic",
-              "description": "Automotive electrical and electronic diagnostic in Kelowna, BC. Schematic analysis and live data testing. Backed by our service guarantee on parts and labour supplied by Kelowna Protech Elite Mobile Mechanic.",
-              "url": "https://kelownaprotechmobilemech.com/services/diagnostic/",
-              "provider": { "@id": "https://kelownaprotechmobilemech.com/#organization" },
-              "areaServed": [
-                { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" }
-              ]
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": "Service",
-              "name": "Check Engine Light Diagnostic Kelowna",
-              "serviceType": "Check Engine Light Diagnostic",
-              "description": "Check engine light diagnostic in Kelowna, BC. Root cause confirmed, not just code identification. Backed by our service guarantee on parts and labour supplied by Kelowna Protech Elite Mobile Mechanic.",
-              "url": "https://kelownaprotechmobilemech.com/services/diagnostic/",
-              "provider": { "@id": "https://kelownaprotechmobilemech.com/#organization" },
-              "areaServed": [
-                { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" }
-              ]
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 7,
-            "item": {
-              "@type": "Service",
-              "name": "Preventive Maintenance Kelowna",
-              "serviceType": "Preventive Maintenance",
-              "description": "Preventive maintenance at your location in Kelowna, BC. Oil changes, filters, and fluid inspections at your location. Backed by our service guarantee on parts and labour supplied by Kelowna Protech Elite Mobile Mechanic.",
+              "name": "Car Maintenance, Battery & Brakes Kelowna",
+              "serviceType": "Car maintenance, battery and brake service",
+              "description": "Preventive maintenance and pre-winter checks in Kelowna, BC, at your home or workplace: battery test and replacement, brake service, coolant strength and level, fluid checks, oil changes and filters. Brake jobs on newer cars that need a scan tool are included.",
               "url": "https://kelownaprotechmobilemech.com/services/maintenance/",
               "provider": { "@id": "https://kelownaprotechmobilemech.com/#organization" },
               "areaServed": [
-                { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" },
-                { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" }
+                { "@type": "AdministrativeArea", "name": "Okanagan Valley" },
+                { "@type": "City", "name": "Kelowna" },
+                { "@type": "City", "name": "West Kelowna" },
+                { "@type": "City", "name": "Lake Country" },
+                { "@type": "City", "name": "Peachland" },
+                { "@type": "City", "name": "Penticton" },
+                { "@type": "City", "name": "Vernon" }
               ]
             }
           }
@@ -914,10 +1008,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I get a certified mechanic to come to my location in Kelowna?",
+            "name": "Do you offer a mobile service in Kelowna?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. A certified mechanic comes to your driveway, workplace, parking lot, or roadside in Kelowna — no tow required. You don't bring the car to us. We arrive with professional diagnostic and repair tools, and the work happens at your location the same day."
+              "text": "Yes. Our certified mechanics work in your driveway, your workplace or a parking lot where you have permission to park. There is no drop-off shop and no waiting room. We bring professional diagnostic and repair tools, and the repair is done where the car is parked whenever it's safe and allowed to work there. We never work on a highway shoulder or a busy road."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you diagnose it the same day?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Same day diagnostics is our core service: our certified mechanics confirm the cause at your home or workplace. If a repair is needed, you hear the findings and approve the work first. The repair is then done where the car is parked when it's safe and allowed to work there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get my car ready for winter in Kelowna?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before winter, the checks that matter most are a fully charged battery for cold starts, replacing a weak battery before it fails, testing the strength and level of the coolant, and checking the brakes if they pull, squeal or grind. Our certified mechanics do oil changes, fluids and this pre-winter check, brakes included, at your home or workplace in Kelowna. Text (250) 859-5467 to book it."
             }
           },
           {
@@ -925,15 +1035,31 @@
             "name": "Do I have to take my car to a shop for a proper diagnostic?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A complete professional diagnostic is performed at your location using dealer-grade scan tools, live data analysis, and schematic testing — the same process used in any certified shop. Most diagnostics are completed within 60 to 90 minutes on-site, without moving the vehicle."
+              "text": "No. The same professional scan tools, live data analysis and wiring diagram testing are used at your home or workplace. How long it takes depends on the fault, so you get updates during the visit instead of a guessed time."
             }
           },
           {
             "@type": "Question",
-            "name": "Can the mechanic fix my car the same day?",
+            "name": "How do I know I'm not paying for repairs I don't need?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In most cases, yes. No-starts, electrical faults, sensor failures, and fluid issues are typically resolved on the same visit. Repairs requiring ordered parts may need a follow-up, but you get a clear answer and a realistic timeline the same day the mechanic arrives."
+              "text": "Every job starts with a diagnosis. We test before we replace anything, so you pay to fix the cause, not to try parts. You get your options and the reason for each one, and nothing is repaired until you approve the price by text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to buy the parts myself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When a part is needed, we source the right one and bring it to the car. If a part has to be ordered, we bring it to you, so there is nothing to collect afterwards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do your repairs come with a warranty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The parts we install carry their manufacturer's warranty, and depending on the repair, Kelowna Protech also stands behind the work. Text us and we'll tell you exactly what covers your repair."
             }
           },
           {
@@ -941,39 +1067,39 @@
             "name": "What does a pre-purchase inspection include?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A comprehensive mechanical and electrical assessment performed at the seller's location before any money changes hands. Covers engine and fluid systems, transmission, brakes, suspension, electrical systems, and body condition. You receive a clear written verdict — what's solid, what's worn, and what would cost you money after the sale."
+              "text": "A comprehensive mechanical and electrical assessment performed at the seller's driveway or dealer lot, wherever it is safe and allowed to work, before any money changes hands. Covers engine and fluid systems, transmission, brakes, suspension, electrical systems, and body condition. You receive a clear written verdict, what's solid, what's worn, and what would cost you money after the sale. You also get photos and video by text while we inspect, even if you can't be there."
             }
           },
           {
             "@type": "Question",
-            "name": "My check engine light is on. Can a mechanic diagnose it without a shop?",
+            "name": "My check engine light is on. Can your certified mechanics diagnose it without a shop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The root cause — not just the fault code — is confirmed on-site using professional scan tools and live data testing. Reading a code identifies the system; a real diagnostic confirms why it triggered. Most check engine diagnostics are completed at your location within 60 to 90 minutes."
+              "text": "Yes. The root cause, not just the fault code, is confirmed at your home or workplace using professional scan tools and live data testing. Reading a code identifies the system; a real diagnostic confirms why it triggered."
             }
           },
           {
             "@type": "Question",
-            "name": "Another shop couldn't find the problem. Can your mechanic help?",
+            "name": "Another shop couldn't find the problem. Can your certified mechanics help?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — this is one of the most common reasons people call us. Intermittent faults, misread codes, and symptoms that appear only under specific conditions require root-cause diagnostic work. We start from live data and schematic analysis, not from the previous shop's guess. Over 56 verified clients have used this process."
+              "text": "Yes. Intermittent faults, misread codes, and symptoms that appear only under specific conditions require root-cause diagnostic work. We start from live data and schematic analysis, not from the previous shop's guess."
             }
           },
           {
             "@type": "Question",
-            "name": "What areas in Kelowna and the Okanagan does the mechanic cover?",
+            "name": "What areas do your certified mechanics cover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Kelowna, West Kelowna, Lake Country, Peachland, Penticton, and Vernon. If you're unsure whether your location is covered, call or text (250) 859-5467 and we'll confirm directly. No automated system — you reach the mechanic. Service is fully mobile, so coverage extends to wherever the vehicle is located."
+              "text": "Anywhere in the Okanagan, with Kelowna as our base: West Kelowna, Lake Country, Vernon, Peachland and Penticton are a few examples. Buying a car in another city? We can go there too, wherever it is safe and allowed to work. Text (250) 859-5467 with the location and you reach our team directly, no automated system."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I watch the mechanic work on my car?",
+            "name": "Can I watch your certified mechanics work on my car?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — that's the point of working this way. The diagnosis and repair happen at your location, in front of you. You can observe the process, ask questions at any point, and hear the findings before any work is approved. No back room. No waiting room. No surprises."
+              "text": "Yes. You can watch, ask questions at any point, and see the failed part on your own car before you approve any repair."
             }
           },
           {
@@ -981,58 +1107,10 @@
             "name": "How much does a pre-purchase inspection cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We don't publish prices — call or text (250) 859-5467 for a quote specific to your vehicle and location. Clients have used our inspection to identify hidden repair costs ranging from $2,000 to over $7,000 on vehicles the seller described as fine."
+              "text": "We don't publish prices. Text (250) 859-5467 for a quote specific to your vehicle and location."
             }
           }
         ]
-      },
-      {
-        "@type": ["AutoRepair", "LocalBusiness"],
-        "@id": "https://kelownaprotechmobilemech.com/#organization",
-        "name": "Kelowna Protech Elite",
-        "description": "Certified mechanic in Kelowna offering on-site auto repair, diagnostics, and pre-purchase inspections. No tow required — we come to you.",
-        "url": "https://kelownaprotechmobilemech.com/services/",
-        "telephone": "+12508595467",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "773 Glenmore Rd",
-          "addressLocality": "Kelowna",
-          "addressRegion": "BC",
-          "postalCode": "V1V 3B9",
-          "addressCountry": "CA"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 49.902762839655196,
-          "longitude": -119.45280777357003
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "08:00",
-            "closes": "18:00"
-          }
-        ],
-        "areaServed": [
-          { "@type": "City", "name": "Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-          { "@type": "City", "name": "West Kelowna", "addressRegion": "BC", "addressCountry": "CA" },
-          { "@type": "City", "name": "Vernon", "addressRegion": "BC", "addressCountry": "CA" },
-          { "@type": "City", "name": "Lake Country", "addressRegion": "BC", "addressCountry": "CA" },
-          { "@type": "City", "name": "Peachland", "addressRegion": "BC", "addressCountry": "CA" },
-          { "@type": "City", "name": "Penticton", "addressRegion": "BC", "addressCountry": "CA" }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/profile.php?id=61552836610953",
-          "https://www.instagram.com/kelownaprotechmobilemech",
-          "https://share.google/nIHmMOjqsRskkHvpM"
-        ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "87",
-          "bestRating": "5"
-        }
       }
     ]
   }
@@ -1061,8 +1139,8 @@
         <li><a href="/our-story/">Our Story</a></li>
       </ul>
     </nav>
-    <a href="tel:+12508595467" class="header-cta" aria-label="Call for same-day car repair">
-      <span class="cta-main">Get Same-Day Repair</span>
+    <a href="sms:+12508595467" class="header-cta" aria-label="Text for same day car repair">
+      <span class="cta-main">Get Same Day Repair</span>
       <span class="cta-sub">15+ Years Experience &bull; Kelowna</span>
     </a>
     <button class="kpem-menu-trigger" aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded="false">
@@ -1072,7 +1150,7 @@
 
   <!-- ── MOBILE CTA BAR ── -->
   <div class="mobile-cta-bar">
-    <a href="sms:+12508595467" class="mobile-cta-sms" aria-label="Text for same-day car repair">
+    <a href="sms:+12508595467" class="mobile-cta-sms" aria-label="Text for same day car repair">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -1088,6 +1166,30 @@
     </a>
   </div>
 
+  <!-- ── GOOGLE REVIEWS BAR (sticky) ── -->
+  <div class="rev-bar">
+    <a class="rev-bar__link" href="https://www.google.com/maps?cid=17823810817110573376" target="_blank" rel="noopener noreferrer"
+      aria-label="4.9 stars from 89 Google reviews, read them on Google, opens in a new tab">
+      <svg class="rev-bar__stars" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="rev-star-90" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0.9" stop-color="currentColor"/>
+            <stop offset="0.9" stop-color="currentColor" stop-opacity="0.28"/>
+          </linearGradient>
+        </defs>
+      <path transform="translate(0 0)" d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.56-.9z" fill="currentColor"/>
+      <path transform="translate(24 0)" d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.56-.9z" fill="currentColor"/>
+      <path transform="translate(48 0)" d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.56-.9z" fill="currentColor"/>
+      <path transform="translate(72 0)" d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.56-.9z" fill="currentColor"/>
+      <path transform="translate(96 0)" d="M12 2.5l2.94 6.1 6.56.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.56-.9z" fill="url(#rev-star-90)"/>
+      </svg>
+      <span class="rev-bar__score">4.9</span>
+      <span class="rev-bar__count">89 Google reviews</span>
+      <p class="rev-bar__quote"><em>&ldquo;They came to our location and worked fast.&rdquo;</em> <span class="rev-bar__who">Chris Gaal</span></p>
+      <svg class="rev-bar__ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+
   <!-- ── MAIN CONTENT ── -->
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a> &rsaquo; Services
@@ -1095,21 +1197,10 @@
 
   <header class="services-hero">
       <div class="services-hero__content">
-        <span class="services-hero__eyebrow">
-          <span class="services-hero__eyebrow-main">
-            <span class="services-hero__eyebrow-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            <span>4.9 &middot; 87 Google Reviews &middot; Certified Mechanic</span>
-          </span>
-          <span class="services-hero__eyebrow-quote">&ldquo;Came to our location &mdash; found it, fixed it on the spot.&rdquo; &mdash; Chris Gaal</span>
-        </span>
-        <h1>Mechanic Services in Kelowna — Certified Technician at Your Location, Fixed Today.</h1>
-        <p class="services-hero__tagline">A mechanic in Kelowna who comes to you: no guessing, no hiding, no surprises.</p>
-        <p class="services-hero__service-line">We&rsquo;re the certified mechanic Kelowna drivers rely on for <strong>no-starts</strong>, <strong>check engine lights</strong>, <strong>electrical &amp; electronic diagnostics</strong>, <strong>pre-purchase inspections</strong>, <strong>brake repairs</strong>, and <strong>maintenance</strong> &mdash; so you get a real diagnosis and your car fixed on-site, even when every shop has you waiting until Thursday.</p>
-        <p class="services-hero__service-transform">Your car back on the road the same day &mdash; fixed at your location, every repair explained while we work, invoice with zero surprises.</p>
-        <div class="hero-cta-group">
-          <a href="sms:+12508595467" class="hero-atf-cta" aria-label="Text to get your car fixed today">Fix My Car &mdash; Text Now</a>
-          <a href="tel:+12508595467" class="hero-atf-cta" aria-label="Call to get back on the road today">Get Back on the Road &mdash; Call</a>
-        </div>
+        <h1>Kelowna Car Diagnostics and Electrical Repair by Certified Mechanics</h1>
+        <p class="services-hero__tagline">Find out what is really wrong before you spend money on parts that don&rsquo;t fix it.</p>
+        <p class="services-hero__service-line">Kelowna Protech Elite Mobile Mechanic is a mobile service for car diagnostics, automotive electrical problems and inspections. Our certified mechanics work at your home, your workplace or wherever the car is parked safely and with permission, anywhere in the Okanagan, from Kelowna to Vernon and Penticton. Wipers that stopped, a burnt-out bulb or a reverse light that won&rsquo;t work: we find the real cause before any part is replaced. We have more than 15 years of experience.</p>
+        <p class="services-hero__service-transform">Diagnostics, automotive electrical work and pre-purchase inspections, with repairs and maintenance too. Same day visits, and every price approved before we start.</p>
       </div>
       <div class="services-hero__image-wrap">
         <picture>
@@ -1121,423 +1212,442 @@
                     /images/hero-portada-gbp.webp 1774w"
             sizes="(min-width: 1024px) 50vw, 100vw">
           <img src="/images/hero-portada-gbp-800w.webp"
-               alt="Certified mobile mechanic at your location in Kelowna — Kelowna Protech Elite"
+               alt="Kelowna Protech Elite certified mechanic in company uniform beside a white pickup truck"
                class="services-hero__hero-img"
                width="1774" height="887"
-               loading="eager" decoding="async" />
+               loading="eager" fetchpriority="high" decoding="async" />
         </picture>
       </div>
       <div class="services-hero__mobile-text">
         <div class="services-hero__mobile-text__body">
-          <p>We&rsquo;re the certified mechanic Kelowna drivers rely on for <strong>no-starts</strong>, <strong>check engine lights</strong>, <strong>electrical &amp; electronic diagnostics</strong>, <strong>pre-purchase inspections</strong>, <strong>brake repairs</strong>, and <strong>maintenance</strong> &mdash; so you get a real diagnosis and your car fixed on-site, even when every shop has you waiting until Thursday.</p>
+          <p>Kelowna Protech Elite Mobile Mechanic is a mobile service for car diagnostics, automotive electrical problems and inspections. Our certified mechanics work at your home, your workplace or wherever the car is parked safely and with permission, anywhere in the Okanagan, from Kelowna to Vernon and Penticton. Wipers that stopped, a burnt-out bulb or a reverse light that won&rsquo;t work: we find the real cause before any part is replaced. We have more than 15 years of experience.</p>
         </div>
-        <p class="services-hero__mobile-text__promise">Your car back on the road the same day &mdash; fixed at your location, every repair explained while we work, invoice with zero surprises.</p>
+        <p class="services-hero__mobile-text__promise">Diagnostics, automotive electrical work and pre-purchase inspections, with repairs and maintenance too. Same day visits, and every price approved before we start.</p>
       </div>
   </header>
 
   <main class="page" id="main-content">
 
-    <!-- HOW IT WORKS -->
-    <section class="hiw-section" role="region" aria-label="How the repair process works" style="background:#0a1124; color:#fff; font-family:'Barlow',-apple-system,sans-serif; padding:clamp(24px,3.5vw,40px) 16px clamp(28px,3.5vw,44px); position:relative; overflow:hidden;">
+    <!-- AUTO REPAIR AT YOUR HOME OR WORKPLACE -->
+    <section id="auto-repair" class="repair-block" aria-labelledby="repair-heading">
+      <h2 id="repair-heading" class="block-heading">The #1 Certified Mechanics in Kelowna, at Your Home or Work</h2>
+      <p class="repair-block__proof">Rated 4.9&#9733; across 89 Google reviews.</p>
+      <p class="repair-block__lead">Our certified mechanics work at your home, your workplace or a parking lot where you have permission to park. As a mobile service, they find the real cause and repair it right there whenever it&rsquo;s safe and allowed to work.</p>
+      <p>Every job starts with a diagnosis. We test before we replace anything, so you pay to fix the cause, not to try parts. You hear what we found in plain language, and nothing is repaired until you approve it. Because the work happens in front of you, you can ask questions at any point.</p>
+      <p>When a part is needed, we source the right one and bring it to the car. You don&rsquo;t deal with a parts counter or a second shop.</p>
+      <p>We only work where it is safe and allowed: never on a highway shoulder or a busy road. If that&rsquo;s where your car stopped, tell us when you text.</p>
+      <h3 class="repair-block__subhead">Repairs we do at your home or workplace</h3>
+      <ul class="repair-block__list">
+        <li><strong>Wipers, bulbs, reverse lights or other electrical parts not working</strong> Electrical fault finding and wiring repair, from wipers that have stopped, a burnt-out bulb or a reverse light that won&rsquo;t work to power windows, locks and gauges.</li>
+        <li><strong>Car won't start or turn over</strong> Automotive electrical diagnosis and repair: battery, starter, main fuses, relays and wiring.</li>
+        <li><strong>Battery light or charging light on</strong> Charging system repair: alternator, belts and charging wiring.</li>
+        <li><strong>Check engine light on or limp mode</strong> Engine computer diagnostics: we read the codes, test the cause and repair it.</li>
+        <li><strong>Buying a used car</strong> Pre-purchase inspection before you pay.</li>
+        <li><strong>Car stalls, loses power or shakes</strong> Fuel and ignition repair: fuel pumps, coils, sensors and misfires.</li>
+        <li><strong>Car overheating</strong> Cooling system repair: water pumps, fans and coolant leaks.</li>
+        <li><strong>Brakes grinding, squealing or feeling soft</strong> Brake repair.</li>
+      </ul>
+      <p class="repair-block__note">Our electrical work is on the car&rsquo;s 12-volt system: starting, charging, lighting, sensors and controls. We work on most makes and models: cars, SUVs and light trucks first, then diesel vehicles and fleets. We do not service fully electric vehicles (EVs).</p>
 
-      <div style="position:absolute; top:-80px; right:-80px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(245,160,16,0.08), transparent 70%); pointer-events:none;"></div>
-
-      <div style="max-width:1140px; margin:0 auto; position:relative;">
-
-        <div style="max-width:600px; margin-bottom:clamp(20px,3vw,36px);">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; white-space:nowrap;">
-            <span style="width:24px; height:2px; background:#f5a010; display:block; flex-shrink:0;"></span>
-            <span style="font-size:11px; font-weight:600; letter-spacing:0.22em; color:#f5a010; text-transform:uppercase;">How It Works</span>
-          </div>
-          <h2 style="font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(24px,5vw,40px); line-height:1.04; margin:0 0 10px; letter-spacing:-0.01em; text-transform:uppercase;">
-            From stuck to <span style="color:#f5a010;">sorted</span> &mdash; same day.
-          </h2>
-          <p style="font-size:clamp(13px,1.8vw,15px); line-height:1.6; color:#9aa3b8; margin:0;">
-            No shop. No tow truck. No surprises &mdash; just a real fix, right where you&rsquo;re parked.
-          </p>
+      <h3 class="repair-block__subhead" id="compare-heading">One car problem, two ways: a Kelowna auto repair shop, or Kelowna Protech diagnosing and fixing it at your home</h3>
+      <p>Your car won&rsquo;t start, the check engine light is on, or it&rsquo;s overheating. Here is what happens next, step by step.</p>
+      <div class="lanes">
+        <div class="lanes__head" aria-hidden="true">
+          <span class="lanes__label lanes__label--shop">At a repair shop</span>
+          <span class="lanes__label lanes__label--us">With Kelowna Protech</span>
         </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:clamp(10px,1.8vw,16px);">
-
-          <article style="flex:1 1 260px; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:clamp(16px,2.5vw,22px) clamp(14px,2.5vw,22px) clamp(18px,2.5vw,24px); position:relative; overflow:hidden;">
-            <div style="display:flex; gap:6px; margin-bottom:14px;">
-              <span style="height:3px; flex:1; border-radius:2px; background:#f5a010;"></span>
-              <span style="height:3px; flex:1; border-radius:2px; background:rgba(255,255,255,0.10);"></span>
-              <span style="height:3px; flex:1; border-radius:2px; background:rgba(255,255,255,0.10);"></span>
-            </div>
-            <span style="font-size:10px; font-weight:700; letter-spacing:0.22em; color:#f5a010; text-transform:uppercase;">The Problem</span>
-            <div style="font-family:'Anton',sans-serif; font-size:clamp(32px,4.5vw,48px); line-height:0.9; margin:4px 0 8px; color:transparent; -webkit-text-stroke:1.5px rgba(245,160,16,0.55); letter-spacing:0.01em;">01</div>
-            <h3 style="font-size:clamp(17px,1.8vw,20px); font-weight:700; margin:0 0 8px; line-height:1.15;">Stuck and Stressed</h3>
-            <p style="font-size:14px; line-height:1.58; color:#9aa3b8; margin:0;">Your car won&rsquo;t start, you&rsquo;re already late, and you don&rsquo;t know who to call without getting ripped off. We&rsquo;ve been there.</p>
-          </article>
-
-          <article style="flex:1 1 260px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:clamp(16px,2.5vw,22px) clamp(14px,2.5vw,22px) clamp(18px,2.5vw,24px); position:relative; overflow:hidden;">
-            <div style="display:flex; gap:6px; margin-bottom:14px;">
-              <span style="height:3px; flex:1; border-radius:2px; background:#f5a010;"></span>
-              <span style="height:3px; flex:1; border-radius:2px; background:#f5a010;"></span>
-              <span style="height:3px; flex:1; border-radius:2px; background:rgba(255,255,255,0.10);"></span>
-            </div>
-            <span style="font-size:10px; font-weight:700; letter-spacing:0.22em; color:#f5a010; text-transform:uppercase;">The Fix</span>
-            <div style="font-family:'Anton',sans-serif; font-size:clamp(32px,4.5vw,48px); line-height:0.9; margin:4px 0 8px; color:rgba(245,160,16,0.30); -webkit-text-stroke:1.5px rgba(245,160,16,0.9); letter-spacing:0.01em;">02</div>
-            <h3 style="font-size:clamp(17px,1.8vw,20px); font-weight:700; margin:0 0 8px; line-height:1.15;">We Come to You</h3>
-            <p style="font-size:14px; line-height:1.58; color:#a7b0c4; margin:0;">Certified mechanic arrives at your location, tools ready. No tow truck needed.</p>
-          </article>
-
-          <article style="flex:1 1 260px; background:linear-gradient(160deg, rgba(245,160,16,0.10), rgba(245,160,16,0.02)); border:1px solid rgba(245,160,16,0.35); border-radius:12px; padding:clamp(16px,2.5vw,22px) clamp(14px,2.5vw,22px) clamp(18px,2.5vw,24px); position:relative; overflow:hidden; box-shadow:0 0 30px rgba(245,160,16,0.06) inset;">
-            <div style="display:flex; gap:6px; margin-bottom:14px;">
-              <span style="height:3px; flex:1; border-radius:2px; background:#f5a010;"></span>
-              <span style="height:3px; flex:1; border-radius:2px; background:#f5a010;"></span>
-              <span style="height:3px; flex:1; border-radius:2px; background:#f5a010;"></span>
-            </div>
-            <span style="font-size:10px; font-weight:700; letter-spacing:0.22em; color:#f5a010; text-transform:uppercase;">The Result</span>
-            <div style="font-family:'Anton',sans-serif; font-size:clamp(32px,4.5vw,48px); line-height:0.9; margin:4px 0 8px; color:#f5a010; letter-spacing:0.01em; text-shadow:0 0 20px rgba(245,160,16,0.40);">03</div>
-            <h3 style="font-size:clamp(17px,1.8vw,20px); font-weight:700; margin:0 0 8px; line-height:1.15;">Car Fixed &mdash; Same Day</h3>
-            <p style="font-size:14px; line-height:1.58; color:#cfd5e2; margin:0;">You watch every step. Approve before we start. Pay only for what&rsquo;s done.</p>
-          </article>
-
-        </div>
+        <ol class="lanes__list">
+          <li class="lanes__row">
+            <span class="lanes__cell lanes__cell--shop"><span class="visually-hidden">At a repair shop: </span>Get it there</span>
+            <span class="lanes__cell lanes__cell--us"><span class="visually-hidden">With Kelowna Protech: </span>Text us</span>
+          </li>
+          <li class="lanes__row">
+            <span class="lanes__cell lanes__cell--shop"><span class="visually-hidden">At a repair shop: </span>Leave the car</span>
+            <span class="lanes__cell lanes__cell--us"><span class="visually-hidden">With Kelowna Protech: </span>Same day visit</span>
+          </li>
+          <li class="lanes__row">
+            <span class="lanes__cell lanes__cell--shop"><span class="visually-hidden">At a repair shop: </span>Get diagnosis</span>
+            <span class="lanes__cell lanes__cell--us"><span class="visually-hidden">With Kelowna Protech: </span>See the fault</span>
+          </li>
+          <li class="lanes__row">
+            <span class="lanes__cell lanes__cell--shop"><span class="visually-hidden">At a repair shop: </span>Approve repair</span>
+            <span class="lanes__cell lanes__cell--us"><span class="visually-hidden">With Kelowna Protech: </span>Approve by text</span>
+          </li>
+          <li class="lanes__row">
+            <span class="lanes__cell lanes__cell--shop"><span class="visually-hidden">At a repair shop: </span>Shop repair</span>
+            <span class="lanes__cell lanes__cell--us"><span class="visually-hidden">With Kelowna Protech: </span>Safe, permitted repair</span>
+          </li>
+          <li class="lanes__row">
+            <span class="lanes__cell lanes__cell--shop"><span class="visually-hidden">At a repair shop: </span>Ride back</span>
+            <span class="lanes__cell lanes__cell--us"><span class="visually-hidden">With Kelowna Protech: </span>Nothing to collect</span>
+          </li>
+        </ol>
       </div>
-    </section>
-
-    <!-- WHY KPEMM -->
-    <section class="why-section fade-in" aria-labelledby="why-heading">
-      <h2 id="why-heading" class="why-section__heading">Why Kelowna Protech? The mechanic Kelowna actually trusts.</h2>
-      <p class="why-section__sub">87 reviews. 4.9 stars. None of them had to drive anywhere.</p>
-      <div class="why-grid">
-        <div class="why-card" style="--card-i:0">
-          <span class="why-card__num">01</span>
-          <p class="why-card__title">We come to you — anywhere in Kelowna</p>
-          <p class="why-card__desc">Your driveway. Your office. The parking lot where the car stopped. The seller&rsquo;s location before you buy. Tell us where the car is &mdash; we drive there. No tow truck. No shop drop-off. No asking someone to pick you up.</p>
-        </div>
-        <div class="why-card" style="--card-i:1">
-          <span class="why-card__num">02</span>
-          <p class="why-card__title">You watch every step</p>
-          <p class="why-card__desc">Shops fix your car behind a closed bay door. You drop it off and wait for a phone call. We work in your driveway &mdash; you see what we find, hear the diagnosis the moment we make it, and ask questions in real time. Nothing happens behind your back.</p>
-        </div>
-        <div class="why-card" style="--card-i:2">
-          <span class="why-card__num">03</span>
-          <p class="why-card__title">One handoff — we handle the rest</p>
-          <p class="why-card__desc">Hand over the keys once. We handle parts sourcing, delivery, and logistics. You don&rsquo;t coordinate with a parts store, a tow company, or a second shop. One call. One mechanic. Done.</p>
-        </div>
-        <div class="why-card" style="--card-i:3">
-          <span class="why-card__num">04</span>
-          <p class="why-card__title">You know what&rsquo;s happening before it happens</p>
-          <p class="why-card__desc">Every time we find something, we stop and tell you before moving forward. You understand each step before you approve it. No surprises on the invoice because nothing was done without your knowledge first.</p>
-        </div>
-        <div class="why-card" style="--card-i:4">
-          <span class="why-card__num">05</span>
-          <p class="why-card__title">Parts sourced and brought to your location</p>
-          <p class="why-card__desc">We identify what&rsquo;s needed, source the right part, and bring it to wherever you are. You don&rsquo;t run to a counter, guess at a part number, or wait for a wrong part to be returned. We manage it.</p>
-        </div>
-        <div class="why-card" style="--card-i:5">
-          <span class="why-card__num">06</span>
-          <p class="why-card__title">Same day &mdash; no appointment, no wait</p>
-          <p class="why-card__desc">The shop model runs on wait times, callbacks, and &ldquo;we can get you in Thursday.&rdquo; Most of our visits end with the car fixed the same day we arrive &mdash; no appointment slot, no leaving the car overnight, no calling a rental company.</p>
-        </div>
-        <div class="why-card" style="--card-i:6">
-          <span class="why-card__num">07</span>
-          <p class="why-card__title">Confirmed price — before anything starts</p>
-          <p class="why-card__desc">No work begins until you have a confirmed number and you&rsquo;ve said yes. Not an estimate that grows. Not a quote that changes when the car&rsquo;s already apart. The price you approve is the price you pay.</p>
-        </div>
-      </div>
+      <p class="cws-cmp__note">At a repair shop, the car goes to the mechanic. Steps and times vary from shop to shop.</p>
+      <p>With Kelowna Protech, the mechanics go to the car, at your home or workplace. You know the diagnostic price before we start, and the repair price comes by text before any repair. Once you approve, we repair it where the car is parked, safely and with permission, while you carry on with your day. If a part has to be ordered, we bring it to you, so there is nothing to collect afterwards.</p>
+      <blockquote class="repair-block__quote">&ldquo;They completed diagnostic and repairs in our garage, quicker than we could even get an appointment to have it looked at in a shop.&rdquo; <span>Gabe Carter, Google review</span></blockquote>
+      <p class="repair-block__next"><strong>Next step:</strong> text Kelowna Protech the year, make and model of your car, what it is doing and where it is parked. Our certified mechanics find the cause the same day, right where your car is parked. You approve the repair price by text before any repair. <a href="sms:+12508595467">Text (250) 859-5467</a></p>
     </section>
 
     <!-- SERVICES -->
-    <section class="svc-section fade-in" aria-labelledby="services-heading">
-      <h2 id="services-heading" class="section-heading">Mechanic Services in Kelowna</h2>
-      <p class="section-sub">Every service is delivered on-site at your location, across Kelowna and the Okanagan.</p>
+    <section class="svc-section" aria-labelledby="services-heading">
+      <h2 id="services-heading" class="section-heading">Certified Mechanic Services in Kelowna: Diagnostics, Electrical and Inspections</h2>
+      <p class="section-sub">Diagnostics and electrical work, inspections and maintenance from Kelowna Protech, plus the repairs listed above, each done at your home, your workplace or wherever the car is parked safely and with permission.</p>
 
-      <nav class="services-thumbs" aria-label="Jump to a specialized service">
-        <a class="services-thumbs__item" href="/services/diagnostic/" aria-label="We Come to You — full details">
-          <picture>
-            <source
-              type="image/webp"
-              srcset="/images/ford-ranger-diagnostic-400w.webp 400w"
-              sizes="110px">
-            <img
-              src="/images/ford-ranger-diagnostic-400w.webp"
-              alt="Certified mechanic with diagnostic tablet inspecting a Ford Ranger at a Kelowna residential location"
-              width="110" height="110"
-              loading="lazy"
-              decoding="async">
-          </picture>
-          <span class="services-thumbs__label">We Come to You</span>
-        </a>
-
-        <a class="services-thumbs__item" href="/services/diagnostic/" aria-label="Car Diagnostic — full details">
-          <picture>
-            <source
-              type="image/webp"
-              srcset="/images/honda-civic-diagnostic-400w.webp 400w"
-              sizes="110px">
-            <img
-              src="/images/honda-civic-diagnostic-400w.webp"
-              alt="Autel MaxiPRO diagnostic scanner mounted on the steering wheel reading a Honda Civic's ABS system fault"
-              width="110" height="110"
-              loading="lazy"
-              decoding="async">
-          </picture>
-          <span class="services-thumbs__label">Car Diagnostic</span>
-        </a>
-
-        <a class="services-thumbs__item" href="/services/pre-purchase/" aria-label="Pre-Purchase Inspection — full details">
-          <picture>
-            <source
-              type="image/webp"
-              srcset="/images/ppi-inspection-400w.webp 400w"
-              sizes="110px">
-            <img
-              src="/images/ppi-inspection-400w.webp"
-              alt="Certified mechanic performing a pre-purchase inspection on an SUV in a Kelowna driveway with mountain views"
-              width="110" height="110"
-              loading="lazy"
-              decoding="async">
-          </picture>
-          <span class="services-thumbs__label">Pre-Purchase Inspection</span>
-        </a>
-
-        <a class="services-thumbs__item" href="/services/maintenance/" aria-label="Preventive Maintenance — full details">
-          <picture>
-            <source
-              type="image/webp"
-              srcset="/images/jeep-maintenance-400w.webp 400w"
-              sizes="110px">
-            <img
-              src="/images/jeep-maintenance-400w.webp"
-              alt="Certified mechanic servicing a Jeep Grand Cherokee on-site in a Kelowna parking lot"
-              width="110" height="110"
-              loading="lazy"
-              decoding="async">
-          </picture>
-          <span class="services-thumbs__label">Preventive Maintenance</span>
-        </a>
-      </nav>
-
-      <ul class="svc-grid" role="list">
-
-        <li id="core-service" class="svc-card svc-card--featured" role="listitem">
-          <span class="svc-card__badge">Core Service</span>
-          <h3>Kelowna Mechanic — We Come to You</h3>
-          <p class="svc-card__loss">Every other mechanic in Kelowna expects you to go to them. We don&rsquo;t.</p>
-          <p class="svc-card__desc">
-            Tell us where the car is. We drive to your home, your office, or wherever you&rsquo;re parked. The work happens in front of you, on your schedule, that same day. No appointment at a shop. No tow truck. No waiting room. A certified mechanic &mdash; at your door, not theirs.
-          </p>
-          <blockquote class="svc-card__voc">&ldquo;Quicker than we could even get an appointment to have it looked at in a shop.&rdquo; &mdash; Gabe Carter &#9733;&#9733;&#9733;&#9733;&#9733;</blockquote>
-          <p class="svc-card__who">For: anyone in Kelowna who needs a mechanic but won&rsquo;t give up their whole day to sit in a shop.</p>
-          <a href="/services/diagnostic/" class="svc-card__link" aria-label="On-Site Service — full details">Diagnostic Details</a>
+      <ol class="svc-doors">
+        <li class="svc-door">
+          <img class="svc-door__img" src="/images/gmc-savana-2016-pressure-test-800w.webp" alt="Certified mechanic pressure testing the cooling system of a client&rsquo;s van in Kelowna" width="800" height="1066" loading="lazy" decoding="async">
+          <div class="svc-door__body">
+            <h3>Car Diagnostic &amp; Electrical Repair in Kelowna</h3>
+            <p class="svc-door__ask">Already replaced a part and it&rsquo;s still not fixed?</p>
+            <p>Our certified mechanics test the system step by step and trace the fault to the exact part or wire that failed, whether it is a check engine light or an electrical problem like a wiper that won&rsquo;t run. You get the cause explained, so your next decision is based on facts.</p>
+            <blockquote class="svc-door__quote">&ldquo;Very responsive and quick scheduling. EXTREMELY thorough diagnostics&hellip;&rdquo; <span>Shane Pizzey, Google review</span></blockquote>
+            <a href="/services/diagnostic/" class="svc-door__link">Car diagnostic in Kelowna</a>
+          </div>
         </li>
-
-        <li class="svc-card" role="listitem">
-          <h3>Pre-Purchase Inspection Kelowna</h3>
-          <p class="svc-card__loss">Don&rsquo;t buy someone else&rsquo;s hidden $5,000 problem.</p>
-          <p class="svc-card__desc">
-            Every used vehicle has a history. We inspect it at the seller&rsquo;s location, before any money changes hands, and tell you what&rsquo;s solid, what&rsquo;s worn, and what will cost you after the sale. Buy informed, not hopeful.
-          </p>
-          <p class="svc-card__who">For: buyers who want a clear answer before signing anything.</p>
-          <a href="/services/pre-purchase/" class="svc-card__link" aria-label="Pre-Purchase Inspection — full details">Inspection Details</a>
+        <li class="svc-door">
+          <img class="svc-door__img" src="/images/ppi-inspection-400w.webp" alt="Certified mechanic inspecting a used SUV in a driveway before purchase" width="400" height="533" loading="lazy" decoding="async">
+          <div class="svc-door__body">
+            <h3>Pre-Purchase Inspection in Kelowna</h3>
+            <p class="svc-door__ask">Is this used car worth the money?</p>
+            <p>We inspect the car at the seller&rsquo;s driveway or dealer lot, wherever it is safe and allowed to work, before you pay. You get photos and video by text while we inspect, even if you can&rsquo;t be there. With the written report you know whether to buy it, ask for a lower price or walk away, before the money is gone.</p>
+            <blockquote class="svc-door__quote">&ldquo;I&rsquo;m very happy with the thorough report of the pre-purchase inspection.&rdquo; <span>Jezabel Morin-Dutil, Google review</span></blockquote>
+            <a href="/services/pre-purchase/" class="svc-door__link">Pre-purchase inspection in Kelowna</a>
+          </div>
         </li>
-
-        <li class="svc-card" role="listitem">
-          <h3>Car Diagnostic Kelowna</h3>
-          <p class="svc-card__loss">Stop replacing parts that don&rsquo;t fix the problem.</p>
-          <p class="svc-card__desc">
-            We connect professional scan tools to your vehicle&rsquo;s computer, read live data from every system, and find the root cause. You get a clear answer the same day. Not a guess &mdash; the actual reason your car is behaving the way it is.
-          </p>
-          <p class="svc-card__who">For: vehicles with warning lights, performance issues, or unexplained problems.</p>
-          <a href="/services/diagnostic/" class="svc-card__link" aria-label="Car Diagnostic — full details">Diagnostic Details</a>
+        <li class="svc-door">
+          <img class="svc-door__img" src="/images/jeep-maintenance-400w.webp" alt="Certified mechanic servicing a Jeep Grand Cherokee in a parking lot" width="400" height="300" loading="lazy" decoding="async">
+          <div class="svc-door__body">
+            <h3>Car Maintenance, Battery &amp; Brakes in Kelowna</h3>
+            <p class="svc-door__ask">Is your car ready for a Kelowna winter?</p>
+            <p>Before the first cold morning, we check it at your home or workplace: a battery test and replacement before it leaves you stranded, coolant strength and level, fluids, oil changes and filters, and brakes, including brake jobs on newer cars that need a scan tool. You keep your day, and the car stays where you need it.</p>
+            <blockquote class="svc-door__quote">&ldquo;They communicated effectively and in a very timely manner to BOTH my son and I, keeping us both informed and updated.&rdquo; <span>Melanie Anderson, brake repair, Google review</span></blockquote>
+            <a href="/services/maintenance/" class="svc-door__link">Car maintenance, battery and brakes in Kelowna</a>
+          </div>
         </li>
+      </ol>
+      <p class="svc-doors__help">Not sure which one you need? Text us what the car is doing and we will tell you. <a href="sms:+12508595467">Text (250) 859-5467</a></p>
+    </section>
 
-        <li class="svc-card" role="listitem">
-          <h3>No-Start Diagnostic Kelowna</h3>
-          <p class="svc-card__loss">Stuck in your driveway. No tow required.</p>
-          <p class="svc-card__desc">
-            Vehicle won&rsquo;t crank, won&rsquo;t turn over, or cranks but won&rsquo;t fire? We come to the vehicle, test the battery, starter, fuel system, and ignition circuit until we find the actual cause. Most no-starts are diagnosed and resolved the same day.
-          </p>
-          <p class="svc-card__who">For: vehicles that won&rsquo;t start and can&rsquo;t safely be moved.</p>
-          <a href="/services/diagnostic/" class="svc-card__link" aria-label="No-Start Diagnostic — full details">Diagnostic Details</a>
+    <!-- WHY KELOWNA PROTECH (values; replaces How It Works, Why cards and Not a Drop-Off Shop, which repeated block 3) -->
+    <section class="values-block" aria-labelledby="why-heading">
+      <h2 id="why-heading" class="block-heading">Why Kelowna Drivers Choose Kelowna Protech</h2>
+      <p class="values-block__lead">Why Kelowna Protech is the #1 and the best in Kelowna, with certified mechanics: 4.9 stars across 89 Google reviews, a client who wrote &ldquo;Best mechanic out there&rdquo;, and three things clients mention again and again, plus the experience behind them. Next to each one, a client&rsquo;s own words from Google reviews.</p>
+      <div class="values-grid">
+        <div class="value">
+          <h3 class="value__name">Honest</h3>
+          <p>We give you your options and the reason for each one. You decide; we never push a repair you don&rsquo;t need.</p>
+          <p>Warranty on our repairs: the part&rsquo;s manufacturer warranty, plus our own on the work, depending on the repair.</p>
+          <p class="value__proof">&ldquo;&hellip;upfront about everything.&rdquo; <span>Zoky Lakovic, Google review</span></p>
+        </div>
+        <div class="value">
+          <h3 class="value__name">Clear</h3>
+          <p>You get what we find by text, in writing, so you can read it again or show it to anyone before you decide.</p>
+          <p class="value__proof">&ldquo;&hellip;provided a thorough, easy-to-understand inspection report.&rdquo; <span>Paulo, Google review</span></p>
+        </div>
+        <div class="value">
+          <h3 class="value__name">Fast</h3>
+          <p>You text us and our team replies directly, so you quickly know what happens next.</p>
+          <p class="value__proof">&ldquo;Professional, fast response time and quick to action.&rdquo; <span>Ashley, Google review</span></p>
+        </div>
+        <div class="value">
+          <h3 class="value__name">Experienced</h3>
+          <p>We have more than 15 years of experience. Kelowna Protech works with certified mechanics. Cars, SUVs and light trucks come first, and we also work on diesel vehicles and fleets. Our certified mechanics specialize in diagnostics and in the 12-volt electrical system: finding the real cause before any part is replaced.</p>
+          <p class="value__proof">&ldquo;Packed with knowledge and explained things thoroughly.&rdquo; <span>Logan Spence, Google review</span></p>
+        </div>
+      </div>
+      <div class="values-rule">
+        <p class="values-rule__title">Our rule: if we find more, you hear it first.</p>
+        <p>If we find something else while we work, we text you what it is and what it costs, and we only do it after your yes.</p>
+      </div>
+      <p class="values-block__help">Questions before you book? <a href="sms:+12508595467">Text us</a> and our certified mechanics explain.</p>
+    </section>
+
+    <!-- SAVINGS SPOTLIGHT -->
+    <section class="savings-spotlight" aria-labelledby="savings-heading">
+      <p class="savings-spotlight__eyebrow">Real Google reviews</p>
+      <h2 id="savings-heading" class="savings-spotlight__title">What Honest Findings Saved Our Clients</h2>
+      <ul class="savings-spotlight__list">
+        <li class="savings-spotlight__item">
+          <strong class="savings-spotlight__amount">No pressure, just options</strong>
+          <blockquote class="savings-spotlight__quote">&ldquo;Didn&rsquo;t push for any unnecessary repairs, just told me my options.&rdquo;</blockquote>
+          <a class="savings-spotlight__who" href="https://www.google.com/maps?cid=17823810817110573376" target="_blank" rel="noopener noreferrer">tyler thompson &middot; Google review &middot; See it on Google &#8599;</a>
         </li>
-
-        <li class="svc-card" role="listitem">
-          <h3>Electrical &amp; Electronic Diagnostic Kelowna</h3>
-          <p class="svc-card__loss">Faults other shops couldn&rsquo;t find.</p>
-          <p class="svc-card__desc">
-            Intermittent failures, dead accessories, module faults, wiring issues &mdash; these are the hard ones. We use schematic analysis and live data to trace the fault to its actual source. Not the symptom. The cause.
-          </p>
-          <p class="svc-card__who">For: vehicles with recurring electrical faults nobody else has resolved.</p>
-          <a href="/services/diagnostic/" class="svc-card__link" aria-label="Electrical Diagnostic — full details">Diagnostic Details</a>
+        <li class="savings-spotlight__item">
+          <strong class="savings-spotlight__amount">Engine repair avoided</strong>
+          <blockquote class="savings-spotlight__quote">&ldquo;&hellip;ended up finding a cylinder misfire. They saved me a potentially <strong>&hellip;</strong> devastating engine repair bill.&rdquo;</blockquote>
+          <a class="savings-spotlight__who" href="https://www.google.com/maps?cid=17823810817110573376" target="_blank" rel="noopener noreferrer">Doggy Woggy &middot; Pre-purchase inspection &middot; See it on Google &#8599;</a>
         </li>
-
-        <li class="svc-card" role="listitem">
-          <h3>Check Engine Light Diagnostic Kelowna</h3>
-          <p class="svc-card__loss">A code number is not a diagnosis.</p>
-          <p class="svc-card__desc">
-            Reading a fault code tells you which system triggered the alert. It doesn&rsquo;t tell you why. We test the related systems, confirm the root cause, and give you a clear answer &mdash; what caused the light, what it means, what happens if you ignore it.
-          </p>
-          <p class="svc-card__who">For: vehicles with check engine, service engine, or malfunction indicator lights on.</p>
-          <a href="/services/diagnostic/" class="svc-card__link" aria-label="Check Engine Light Diagnostic — full details">Diagnostic Details</a>
+        <li class="savings-spotlight__item">
+          <strong class="savings-spotlight__amount">Turbo failure found before buying</strong>
+          <blockquote class="savings-spotlight__quote">&ldquo;&hellip;turned out the turbo needed to be replaced and would have cost me <strong>&hellip;</strong>!&rdquo;</blockquote>
+          <a class="savings-spotlight__who" href="https://www.google.com/maps?cid=17823810817110573376" target="_blank" rel="noopener noreferrer">Growit Trucking &middot; Pre-purchase inspection &middot; See it on Google &#8599;</a>
         </li>
-
-        <li class="svc-card" role="listitem">
-          <h3>Preventive Maintenance Kelowna</h3>
-          <p class="svc-card__loss">The most expensive repair is the one that was preventable.</p>
-          <p class="svc-card__desc">
-            Oil changes, filter replacements, fluid inspections, and scheduled services at your location, on your schedule. We keep your vehicle maintained without requiring a shop trip.
-          </p>
-          <p class="svc-card__who">For: vehicle owners who want consistent maintenance without the wait.</p>
-          <a href="/services/maintenance/" class="svc-card__link" aria-label="Preventive Maintenance — full details">Maintenance Details</a>
-        </li>
-
       </ul>
+      <p class="savings-spotlight__help">Buying a used car? <a href="/services/pre-purchase/">See how our pre-purchase inspection works</a></p>
     </section>
 
     <!-- TESTIMONIALS -->
-    <section class="testimonials-section fade-in" aria-labelledby="testimonials-heading">
+    <section class="testimonials-section" aria-labelledby="testimonials-heading">
       <h2 id="testimonials-heading" class="section-heading">What Kelowna Clients Say</h2>
-      <p class="section-sub">Real Google reviews. Real dollars saved. Verified 4.9&#9733; across 87 reviews.</p>
+      <p class="section-sub">Real Google reviews from drivers in Kelowna, each with the result they got. Verified 4.9&#9733; across 89 reviews.</p>
       <div class="testimonial-grid">
 
         <div class="testimonial-card">
-          <div class="testimonial-card__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="testimonial-card__quote">&ldquo;He was able to determine that the car had been altered to hide a lot of problems&hellip; Potentially $5,000+ devastating engine repair bill&hellip; I&rsquo;m very thankful.&rdquo;</p>
-          <span class="testimonial-card__amount">$5,000+ avoided</span>
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;Excellent service, shows up when he says he will, work done well, and car is fixed.&rdquo;</p>
+          <span class="testimonial-card__amount">Fuel pump replaced on an Audi TT</span>
           <div class="testimonial-card__author-wrap">
-            <div class="testimonial-card__avatar-initials" aria-hidden="true">DW</div>
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">TS</div>
             <div>
-              <p class="testimonial-card__author">Doggy Woggy</p>
-              <span class="testimonial-card__source">Pre-Purchase Inspection &bull; Google Review</span>
+              <p class="testimonial-card__author">Tracy Scott</p>
+              <span class="testimonial-card__source">Diagnostic &amp; Repair &bull; Google Review</span>
             </div>
           </div>
         </div>
 
         <div class="testimonial-card">
-          <div class="testimonial-card__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="testimonial-card__quote">&ldquo;Saved me $4,000 from buying that car. The inspection was worth every penny.&rdquo;</p>
-          <span class="testimonial-card__amount">$4,000 saved</span>
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;They diagnosed my electrical problems and fixed them all in one afternoon.&rdquo;</p>
+          <span class="testimonial-card__amount">Electrical faults fixed in one afternoon</span>
           <div class="testimonial-card__author-wrap">
-            <img src="/images/avatar-jorge.webp" alt="Jorge" class="testimonial-card__avatar" width="44" height="44" loading="lazy" decoding="async" />
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">VC</div>
             <div>
-              <p class="testimonial-card__author">Jorge (Outcast)</p>
-              <span class="testimonial-card__source">Pre-Purchase Inspection &bull; Google Review</span>
+              <p class="testimonial-card__author">Vic Campbell</p>
+              <span class="testimonial-card__source">Electrical Diagnostic &amp; Repair &bull; Google Review</span>
             </div>
           </div>
         </div>
 
         <div class="testimonial-card">
-          <div class="testimonial-card__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;He was promptly able to get my car running again and made the process very easy for me.&rdquo;</p>
+          <span class="testimonial-card__amount">Car running again</span>
+          <div class="testimonial-card__author-wrap">
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">MM</div>
+            <div>
+              <p class="testimonial-card__author">Mackenzie Meeker</p>
+              <span class="testimonial-card__source">Diagnostic &amp; Repair &bull; Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;Their communication was impeccable in explaining things as they unfolded in the process.&rdquo;</p>
+          <span class="testimonial-card__amount">Car that wouldn&rsquo;t start, explained step by step</span>
+          <div class="testimonial-card__author-wrap">
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">JB</div>
+            <div>
+              <p class="testimonial-card__author">Jennean Bruner</p>
+              <span class="testimonial-card__source">Diagnostic &amp; Repair &bull; Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="testimonial-card__quote">&ldquo;Didn&rsquo;t push for any unnecessary repairs, just told me my options.&rdquo;</p>
-          <span class="testimonial-card__amount">Honest verdict &mdash; no pressure</span>
+          <span class="testimonial-card__amount">Honest verdict, no pressure</span>
           <div class="testimonial-card__author-wrap">
             <div class="testimonial-card__avatar-initials" aria-hidden="true">TT</div>
             <div>
               <p class="testimonial-card__author">tyler thompson</p>
-              <span class="testimonial-card__source">Google Review</span>
+              <span class="testimonial-card__source">Diagnostic &amp; Repair &bull; Google Review</span>
             </div>
           </div>
         </div>
 
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;He took the time to check everything carefully, explained his findings clearly, and helped me understand which issues were important before making a decision.&rdquo;</p>
+          <span class="testimonial-card__amount">Clear verdict before buying</span>
+          <div class="testimonial-card__author-wrap">
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">AY</div>
+            <div>
+              <p class="testimonial-card__author">Aera Yu</p>
+              <span class="testimonial-card__source">Pre-Purchase Inspection &bull; Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;&hellip;a detailed report was provided very quickly after the inspection alongside an on the spot overview and recommendation.&rdquo;</p>
+          <span class="testimonial-card__amount">Detailed report, delivered fast</span>
+          <div class="testimonial-card__author-wrap">
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">GS</div>
+            <div>
+              <p class="testimonial-card__author">Glen Six</p>
+              <span class="testimonial-card__source">Pre-Purchase Inspection &bull; Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;Arrived on time, gave solid recommendations and didnt try to pry money out of me&rdquo;</p>
+          <span class="testimonial-card__amount">Solid advice, no upselling</span>
+          <div class="testimonial-card__author-wrap">
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">MS</div>
+            <div>
+              <p class="testimonial-card__author">Matt Sankey</p>
+              <span class="testimonial-card__source">Diagnostic &amp; Inspection &bull; Google Review</span>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;Easy to communicate with and was able to check the vehicle same day when I contacted him.&rdquo;</p>
+          <span class="testimonial-card__amount">Vehicle checked the same day</span>
+          <div class="testimonial-card__author-wrap">
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">LA</div>
+            <div>
+              <p class="testimonial-card__author">Ld Azucenas</p>
+              <span class="testimonial-card__source">Diagnostic &amp; Repair &bull; Google Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars" role="img" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-card__quote">&ldquo;&hellip;helping me avoid buying a car that was not in good condition.&rdquo;</p>
+          <span class="testimonial-card__amount">Avoided buying a car in bad condition</span>
+          <div class="testimonial-card__author-wrap">
+            <div class="testimonial-card__avatar-initials" aria-hidden="true">NT</div>
+            <div>
+              <p class="testimonial-card__author">Nonoe Tg</p>
+              <span class="testimonial-card__source">Pre-Purchase Inspection &bull; Google Review</span>
+            </div>
+          </div>
+        </div>
       </div>
+      <p class="svc-doors__help">Want the same result for your car? Text Kelowna Protech what it is doing and where it is parked. <a href="sms:+12508595467">Text (250) 859-5467</a></p>
     </section>
 
     <!-- FAQ -->
-    <section class="faq-section fade-in" aria-labelledby="faq-heading">
+    <section class="faq-section" aria-labelledby="faq-heading">
       <h2 id="faq-heading" class="section-heading">Frequently Asked Questions</h2>
-      <p class="section-sub">Real questions from Kelowna vehicle owners. Straight answers.</p>
+      <p class="section-sub">Questions our certified mechanics hear from drivers in Kelowna, with straight answers.</p>
       <div class="faq-list">
 
         <div class="svc-faq-item">
-          <p class="svc-faq-item__q">Can I get a certified mechanic to come to my location in Kelowna?</p>
-          <p class="svc-faq-item__a">Yes. A certified mechanic comes to your driveway, workplace, parking lot, or roadside in Kelowna &mdash; no tow required. You don&rsquo;t bring the car to us. We arrive with professional diagnostic and repair tools, and the work happens at your location the same day.</p>
+          <p class="svc-faq-item__q">Do you offer a mobile service in Kelowna?</p>
+          <p class="svc-faq-item__a">Yes. Our certified mechanics work in your driveway, your workplace or a parking lot where you have permission to park. There is no drop-off shop and no waiting room. We bring professional diagnostic and repair tools, and the repair is done where the car is parked whenever it's safe and allowed to work there. We never work on a highway shoulder or a busy road.</p>
+        </div>
+
+        <div class="svc-faq-item">
+          <p class="svc-faq-item__q">Can you diagnose it the same day?</p>
+          <p class="svc-faq-item__a">Yes. Same day diagnostics is our core service: our certified mechanics confirm the cause at your home or workplace. If a repair is needed, you hear the findings and approve the work first. The repair is then done where the car is parked when it's safe and allowed to work there.</p>
+        </div>
+
+        <div class="svc-faq-item">
+          <p class="svc-faq-item__q">How do I get my car ready for winter in Kelowna?</p>
+          <p class="svc-faq-item__a">Before winter, the checks that matter most are a fully charged battery for cold starts, replacing a weak battery before it fails, testing the strength and level of the coolant, and checking the brakes if they pull, squeal or grind. Our certified mechanics do oil changes, fluids and this pre-winter check, brakes included, at your home or workplace in Kelowna. Text (250) 859-5467 to book it.</p>
         </div>
 
         <div class="svc-faq-item">
           <p class="svc-faq-item__q">Do I have to take my car to a shop for a proper diagnostic?</p>
-          <p class="svc-faq-item__a">No. A complete professional diagnostic is performed at your location using dealer-grade scan tools, live data analysis, and schematic testing &mdash; the same process used in any certified shop. Most diagnostics are completed within 60 to 90 minutes on-site, without moving the vehicle.</p>
+          <p class="svc-faq-item__a">No. The same professional scan tools, live data analysis and wiring diagram testing are used at your home or workplace. How long it takes depends on the fault, so you get updates during the visit instead of a guessed time.</p>
         </div>
 
         <div class="svc-faq-item">
-          <p class="svc-faq-item__q">Can the mechanic fix my car the same day?</p>
-          <p class="svc-faq-item__a">In most cases, yes. No-starts, electrical faults, sensor failures, and fluid issues are typically resolved on the same visit. Repairs requiring ordered parts may need a follow-up, but you get a clear answer and a realistic timeline the same day the mechanic arrives.</p>
+          <p class="svc-faq-item__q">How do I know I'm not paying for repairs I don't need?</p>
+          <p class="svc-faq-item__a">Every job starts with a diagnosis. We test before we replace anything, so you pay to fix the cause, not to try parts. You get your options and the reason for each one, and nothing is repaired until you approve the price by text.</p>
+        </div>
+
+        <div class="svc-faq-item">
+          <p class="svc-faq-item__q">Do I need to buy the parts myself?</p>
+          <p class="svc-faq-item__a">No. When a part is needed, we source the right one and bring it to the car. If a part has to be ordered, we bring it to you, so there is nothing to collect afterwards.</p>
+        </div>
+
+        <div class="svc-faq-item">
+          <p class="svc-faq-item__q">Do your repairs come with a warranty?</p>
+          <p class="svc-faq-item__a">Yes. The parts we install carry their manufacturer's warranty, and depending on the repair, Kelowna Protech also stands behind the work. Text us and we'll tell you exactly what covers your repair.</p>
         </div>
 
         <div class="svc-faq-item">
           <p class="svc-faq-item__q">What does a pre-purchase inspection include?</p>
-          <p class="svc-faq-item__a">A comprehensive mechanical and electrical assessment performed at the seller&rsquo;s location before any money changes hands. Covers engine and fluid systems, transmission, brakes, suspension, electrical systems, and body condition. You receive a clear written verdict &mdash; what&rsquo;s solid, what&rsquo;s worn, and what would cost you money after the sale.</p>
+          <p class="svc-faq-item__a">A comprehensive mechanical and electrical assessment performed at the seller's driveway or dealer lot, wherever it is safe and allowed to work, before any money changes hands. Covers engine and fluid systems, transmission, brakes, suspension, electrical systems, and body condition. You receive a clear written verdict, what's solid, what's worn, and what would cost you money after the sale. You also get photos and video by text while we inspect, even if you can't be there.</p>
         </div>
 
         <div class="svc-faq-item">
-          <p class="svc-faq-item__q">My check engine light is on. Can a mechanic diagnose it without a shop?</p>
-          <p class="svc-faq-item__a">Yes. The root cause &mdash; not just the fault code &mdash; is confirmed on-site using professional scan tools and live data testing. Reading a code identifies the system; a real diagnostic confirms why it triggered. Most check engine diagnostics are completed at your location within 60 to 90 minutes.</p>
+          <p class="svc-faq-item__q">My check engine light is on. Can your certified mechanics diagnose it without a shop?</p>
+          <p class="svc-faq-item__a">Yes. The root cause, not just the fault code, is confirmed at your home or workplace using professional scan tools and live data testing. Reading a code identifies the system; a real diagnostic confirms why it triggered.</p>
         </div>
 
         <div class="svc-faq-item">
-          <p class="svc-faq-item__q">Another shop couldn&rsquo;t find the problem. Can your mechanic help?</p>
-          <p class="svc-faq-item__a">Yes &mdash; this is one of the most common reasons people call us. Intermittent faults, misread codes, and symptoms that appear only under specific conditions require root-cause diagnostic work. We start from live data and schematic analysis, not from the previous shop&rsquo;s guess. Over 56 verified clients have used this process.</p>
+          <p class="svc-faq-item__q">Another shop couldn't find the problem. Can your certified mechanics help?</p>
+          <p class="svc-faq-item__a">Yes. Intermittent faults, misread codes, and symptoms that appear only under specific conditions require root-cause diagnostic work. We start from live data and schematic analysis, not from the previous shop's guess.</p>
         </div>
 
         <div class="svc-faq-item">
-          <p class="svc-faq-item__q">What areas in Kelowna and the Okanagan does the mechanic cover?</p>
-          <p class="svc-faq-item__a">Kelowna, West Kelowna, Lake Country, Peachland, Penticton, and Vernon. If you&rsquo;re unsure whether your location is covered, call or text (250) 859-5467 and we&rsquo;ll confirm directly. No automated system &mdash; you reach the mechanic. Service is fully mobile, so coverage extends to wherever the vehicle is located.</p>
+          <p class="svc-faq-item__q">What areas do your certified mechanics cover?</p>
+          <p class="svc-faq-item__a">Anywhere in the Okanagan, with Kelowna as our base: West Kelowna, Lake Country, Vernon, Peachland and Penticton are a few examples. Buying a car in another city? We can go there too, wherever it is safe and allowed to work. Text (250) 859-5467 with the location and you reach our team directly, no automated system.</p>
         </div>
 
         <div class="svc-faq-item">
-          <p class="svc-faq-item__q">Can I watch the mechanic work on my car?</p>
-          <p class="svc-faq-item__a">Yes &mdash; that&rsquo;s the point of working this way. The diagnosis and repair happen at your location, in front of you. You can observe the process, ask questions at any point, and hear the findings before any work is approved. No back room. No waiting room. No surprises.</p>
+          <p class="svc-faq-item__q">Can I watch your certified mechanics work on my car?</p>
+          <p class="svc-faq-item__a">Yes. You can watch, ask questions at any point, and see the failed part on your own car before you approve any repair.</p>
         </div>
 
         <div class="svc-faq-item">
           <p class="svc-faq-item__q">How much does a pre-purchase inspection cost?</p>
-          <p class="svc-faq-item__a">We don&rsquo;t publish prices &mdash; call or text (250) 859-5467 for a quote specific to your vehicle and location. What we can tell you: clients have used our inspection to identify hidden repair costs ranging from $2,000 to over $7,000 on vehicles the seller described as fine.</p>
+          <p class="svc-faq-item__a">We don't publish prices. Text (250) 859-5467 for a quote specific to your vehicle and location.</p>
         </div>
 
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="cta-section fade-in" aria-label="Contact Kelowna Protech">
-      <h2>Your car has a problem and you haven&rsquo;t been able to figure it out.</h2>
-      <p>Call us. Our certified mechanic comes to you &mdash; same day, across Kelowna and the Okanagan. Work guaranteed.</p>
-      <div class="cta-section__btns">
-        <a href="tel:+12508595467" class="btn-primary" aria-label="Call (250) 859-5467">Call (250) 859-5467</a>
-        <a href="sms:+12508595467" class="btn-secondary" aria-label="Text for same-day repair">Text Us Now</a>
-      </div>
-      <div class="cta-section__trust">
-        <span>4.9&#9733; &mdash; 87 Google Reviews</span>
-        <span>Certified Mechanic</span>
-        <span>Mon&ndash;Sat, 8am&ndash;6pm</span>
-        <span>Work Guaranteed</span>
-      </div>
-    </section>
-
-    <!-- RELATED LINKS -->
-    <section class="related-links" aria-label="More from Kelowna Protech">
-      <h3 class="related-links__heading">More From Kelowna Protech</h3>
-      <div class="related-links__grid">
-        <a href="/" class="related-links__item">Home</a>
-        <a href="/services/pre-purchase/" class="related-links__item">Pre-Purchase Inspection</a>
-        <a href="/services/diagnostic/" class="related-links__item">Car Diagnostic</a>
-        <a href="/services/maintenance/" class="related-links__item">Preventive Maintenance</a>
-        <a href="/our-story/" class="related-links__item">Our Story</a>
-        <a href="/field-reports/" class="related-links__item">Success Stories</a>
       </div>
     </section>
 
     <!-- SERVICE AREA MAP -->
     <section class="section ppi-map">
       <h2>Where We Work</h2>
-      <p class="lead">Kelowna and every neighborhood in it, plus West Kelowna, Vernon, Lake Country, Peachland, Penticton, and the surrounding Okanagan Valley.</p>
+      <p class="lead">Based in Kelowna, our certified mechanics go anywhere in the Okanagan, from West Kelowna, Lake Country and Vernon to Peachland and Penticton, and to wherever you hire us: your home, a dealership, a parking lot or another city, as long as it is safe and allowed to work there. <a href="sms:+12508595467">Text (250) 859-5467</a> with the location.</p>
       <div class="ppi-map__embed">
         <iframe
           src="https://maps.google.com/maps?q=Kelowna,BC&z=9&output=embed"
           width="100%" height="360" style="border:0;"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          title="Map of our service area: Kelowna, West Kelowna, Vernon, Lake Country, Peachland, Penticton, and the Okanagan Valley">
+          title="Map of our service area: Kelowna and the Okanagan">
         </iframe>
       </div>
     </section>
 
+    <!-- FINAL CTA -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">Same Day Car Diagnostics in Kelowna, Where Your Car Is</h2>
+      <p>Text Kelowna Protech the year, make and model of your car, what it is doing and where it is parked. Our certified mechanics work at your home or workplace on diagnostics, electrical problems, pre-purchase inspections and repairs, explain what they find, and fix it there once you approve, when it is safe and allowed to work, while you carry on with your day.</p>
+      <p><strong>What happens after you text:</strong> our team replies directly, in English or Spanish. You know the diagnostic price before we start, and the repair price comes by text for your approval before any repair. If anything is unclear, text us and we&rsquo;ll explain.</p>
+      <div class="cta-section__btns">
+        <a href="sms:+12508595467" class="btn-primary" aria-label="Text Kelowna Protech at (250) 859-5467">Text (250) 859-5467</a>
+      </div>
+      <div class="cta-section__trust">
+        <span>4.9&#9733;, 89 Google Reviews</span>
+        <span>Certified Mechanics</span>
+        <span>Mon to Sat, 8am to 6pm</span>
+      </div>
+    </section>
+
+    <p class="page-updated">Updated <time datetime="2026-12-03">December 3, 2026</time></p>
+
+    <!-- RELATED LINKS -->
+    <section class="related-links" aria-label="More from Kelowna Protech">
+      <h3 class="related-links__heading">More From Kelowna Protech</h3>
+      <div class="related-links__grid">
+        <a href="/" class="related-links__item">Home</a>
+        <a href="/services/pre-purchase/" class="related-links__item">Pre-purchase car inspection in Kelowna</a>
+        <a href="/services/diagnostic/" class="related-links__item">Car diagnostic at your home or workplace in Kelowna</a>
+        <a href="/services/maintenance/" class="related-links__item">Car maintenance, battery and brakes in Kelowna</a>
+        <a href="/field-reports/gmc-savana-kelowna-diagnostic/" class="related-links__item">Case: GMC Savana diagnostic in Kelowna</a>
+        <a href="/our-story/" class="related-links__item">Our Story</a>
+        <a href="/field-reports/" class="related-links__item">Field reports: real Kelowna repair cases</a>
+      </div>
+    </section>
+
     <!-- NAP FOOTER -->
-    <p class="page-updated" style="max-width:1120px;margin:0 auto;padding:12px 20px;font:400 13px/1.4 Inter,sans-serif;color:#64748b;text-align:center">Updated <time datetime="2026-11-27">November 27, 2026</time></p>
     <footer class="site-nap" aria-label="Business info">
       <div class="site-nap__wrap">
         <strong class="site-nap__brand">Kelowna Protech Elite Mobile Mechanic</strong>
@@ -1548,7 +1658,7 @@
           Phone: <a href="tel:+12508595467" class="site-nap__tel" rel="nofollow">+1&#8209;250&#8209;859&#8209;5467</a>
         </div>
         <div class="site-nap__hours">
-          Hours: <time>Mon&ndash;Sat 08:00&ndash;18:00</time>
+          Hours: <time>Mon to Sat 08:00 to 18:00</time>
         </div>
         <p class="site-nap__coverage">
           <a href="/#coverage" class="site-nap__link">See Coverage &amp; Areas Served &rarr;</a>
@@ -1560,16 +1670,15 @@
 
   <!-- ── FLOATING CTA ── -->
   <div class="floating-cta-container" role="region" aria-label="Quick Contact">
-    <a href="tel:+12508595467" id="main-cta-button" class="main-cta-button" aria-label="Call for same-day car repair">
+    <a href="sms:+12508595467" id="main-cta-button" class="main-cta-button" aria-label="Text for same day car repair">
       <span class="cta-main">Get My Car Fixed Today</span>
-      <span class="cta-sub">Same-Day Service &bull; Kelowna &amp; Area</span>
+      <span class="cta-sub">Same Day Service &bull; Kelowna &amp; Area</span>
     </a>
   </div>
 
 
   <script src="/scripts.js" defer></script>
 
-  <script src="/services/services.js" defer></script>
 
 </body>
 
